@@ -1,0 +1,106 @@
+export type NavItem = { label: string; href: string }
+export type CTA = { label: string; href: string }
+export type Hero = {
+  title: string
+  subtitle?: string
+  primary?: CTA
+  secondary?: CTA
+  image?: { src: string; alt?: string }
+}
+export type Feature = { title: string; description?: string; image?: { src: string; alt?: string } }
+export type GalleryItem = { src: string; alt?: string }
+export type About = { heading: string; body: string }
+export type ScheduleItem = { time: string; title: string; description?: string }
+export type Speaker = { name: string; role?: string; photo?: string; bio?: string; socials?: { label: string; href: string }[] }
+export type Sponsor = { name: string; logo?: string; href?: string; tier?: 'gold' | 'silver' | 'bronze' }
+export type FAQItem = { q: string; a: string }
+export type Contact = { email?: string; phone?: string; addressLines?: string[]; mapEmbedUrl?: string }
+
+export const site = {
+  brand: 'Brand',
+  nav: [
+  { label: 'Inicio', href: '/' },
+  { label: 'Sobre', href: '#about' },
+  { label: 'Agenda', href: '#schedule' },
+  { label: 'Speakers', href: '#speakers' },
+  { label: 'Sponsors', href: '#sponsors' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contacto', href: '#contact' },
+  ] as NavItem[],
+  hero: {
+    title: 'Replica del sitio del Figma',
+    subtitle: 'Sustituye con textos reales y assets exportados del Figma Make.',
+    primary: { label: 'Ver secciones', href: '#features' },
+    secondary: { label: 'Ver galería', href: '#gallery' },
+    image: { src: '/assets/hero-placeholder.png', alt: 'Hero placeholder' },
+  } as Hero,
+  features: {
+    heading: 'Secciones destacadas',
+    subheading: 'Reemplaza con los bloques del diseño (cards, listas, etc.)',
+    items: [
+      { title: 'Bloque 1', description: 'Texto de ejemplo para reemplazar.' },
+      { title: 'Bloque 2', description: 'Texto de ejemplo para reemplazar.' },
+      { title: 'Bloque 3', description: 'Texto de ejemplo para reemplazar.' },
+    ] as Feature[],
+  },
+  about: {
+    heading: 'Sobre el evento',
+    body: 'Descripción del evento, objetivos y propuesta de valor. Reemplazar por el texto del Figma.'
+  } as About,
+  schedule: {
+    heading: 'Agenda',
+    items: [
+      { time: '09:00', title: 'Acreditación' },
+      { time: '10:00', title: 'Apertura y bienvenida' },
+      { time: '11:00', title: 'Keynote' },
+    ] as ScheduleItem[],
+  },
+  speakers: {
+    heading: 'Speakers',
+    items: [
+      { name: 'Nombre Ponente 1', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s1.png' },
+      { name: 'Nombre Ponente 2', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s2.png' },
+      { name: 'Nombre Ponente 3', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s3.png' },
+    ] as Speaker[],
+  },
+  sponsors: {
+    heading: 'Sponsors',
+    items: [
+      { name: 'Marca A', tier: 'gold', logo: '/assets/sponsors/a.png' },
+      { name: 'Marca B', tier: 'silver', logo: '/assets/sponsors/b.png' },
+      { name: 'Marca C', tier: 'bronze', logo: '/assets/sponsors/c.png' },
+    ] as Sponsor[],
+  },
+  gallery: {
+    heading: 'Galería',
+    subheading: 'Sustituye por imágenes exportadas del Figma.',
+    items: Array.from({ length: 6 }).map((_, i) => ({ src: `/assets/gallery/placeholder-${i + 1}.png`, alt: `Item ${i + 1}` })) as GalleryItem[],
+  },
+  faq: {
+    heading: 'Preguntas frecuentes',
+    items: [
+      { q: '¿Dónde es el evento?', a: 'Añade dirección/ciudad/venue del Figma.' },
+      { q: '¿Cuál es el horario?', a: 'Incluye agenda detallada.' },
+    ] as FAQItem[],
+  },
+  contact: {
+    email: 'info@example.com',
+    phone: '+00 000 000 000',
+    addressLines: ['Calle 123', 'Ciudad, País'],
+    mapEmbedUrl: ''
+  } as Contact,
+  cta: {
+    heading: 'Reserva tu lugar',
+    subheading: 'Llamado a la acción según Figma.',
+    primary: { label: 'Registrarme', href: '#' },
+    secondary: { label: 'Más info', href: '#faq' },
+  },
+  footer: {
+    copyright: `© ${new Date().getFullYear()} Brand`,
+    links: [
+      { label: 'Términos', href: '#' },
+      { label: 'Privacidad', href: '#' },
+      { label: 'Contacto', href: '#contact' },
+    ],
+  },
+}
