@@ -1,0 +1,21 @@
+import { NavLink } from 'react-router-dom'
+import { site } from '../content/site'
+
+export default function Navbar() {
+  return (
+    <header className="border-b sticky top-0 bg-white/80 dark:bg-gray-950/80 backdrop-blur z-40">
+      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <NavLink to="/" className="font-semibold text-lg">{site.brand}</NavLink>
+        <nav className="hidden md:flex gap-5 text-sm">
+          {site.nav.map((item) => (
+            item.href.startsWith('#') ? (
+              <a key={item.href} href={item.href} className="text-gray-700 dark:text-gray-300 hover:text-blue-600">{item.label}</a>
+            ) : (
+              <NavLink key={item.href} to={item.href} className={({isActive}) => isActive ? 'text-blue-600' : 'text-gray-700 dark:text-gray-300 hover:text-blue-600'}>{item.label}</NavLink>
+            )
+          ))}
+        </nav>
+      </div>
+    </header>
+  )
+}
