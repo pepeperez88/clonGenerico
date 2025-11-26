@@ -7,7 +7,7 @@ export default function Navbar() {
 
   const headerClass = show
     ? 'sticky top-0 bg-transparent backdrop-blur z-40'
-    : 'sticky top-0 bg-white dark:bg-gray-950 backdrop-blur z-40'
+    : 'sticky top-0 bg-white z-40'
 
   return (
     <header className={headerClass}>
