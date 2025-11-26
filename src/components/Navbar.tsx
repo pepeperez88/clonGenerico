@@ -1,9 +1,16 @@
 import { NavLink } from 'react-router-dom'
 import { site } from '../content/site'
+import { useTopBackground } from '../context/TopBackgroundContext'
 
 export default function Navbar() {
+  const { show } = useTopBackground()
+
+  const headerClass = show
+    ? 'sticky top-0 bg-transparent backdrop-blur z-40'
+    : 'sticky top-0 bg-white dark:bg-gray-950 backdrop-blur z-40'
+
   return (
-    <header className="sticky top-0 bg-white/80 dark:bg-gray-950/80 backdrop-blur z-40">
+    <header className={headerClass}>
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
         <NavLink to="/" className="font-semibold text-lg">{site.brand}</NavLink>
         <nav className="hidden md:flex gap-5 text-sm">
