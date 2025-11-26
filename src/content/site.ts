@@ -20,12 +20,12 @@ export const site = {
   brand: 'Brand',
   nav: [
   { label: 'Inicio', href: '/' },
-  { label: 'Sobre', href: '#about' },
-  { label: 'Agenda', href: '#schedule' },
-  { label: 'Speakers', href: '#speakers' },
-  { label: 'Sponsors', href: '#sponsors' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contacto', href: '#contact' },
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Equipo Médico', href: '#schedule' },
+  { label: 'Testimonios', href: '#speakers' },
+  { label: 'Para el paciente', href: '#sponsors' },
+  { label: 'Recursos', href: '#faq' },
+  { label: 'Eventos', href: '#contact' },
   ] as NavItem[],
   hero: {
     title: 'Replica del sitio del Figma',

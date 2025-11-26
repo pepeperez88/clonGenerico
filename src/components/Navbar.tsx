@@ -3,7 +3,7 @@ import { site } from '../content/site'
 
 export default function Navbar() {
   return (
-    <header className="border-b sticky top-0 bg-white/80 dark:bg-gray-950/80 backdrop-blur z-40">
+    <header className="sticky top-0 bg-white/80 dark:bg-gray-950/80 backdrop-blur z-40">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
         <NavLink to="/" className="font-semibold text-lg">{site.brand}</NavLink>
         <nav className="hidden md:flex gap-5 text-sm">
