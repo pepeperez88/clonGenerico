@@ -28,10 +28,10 @@ export const site = {
   { label: 'Eventos', href: '#contact' },
   ] as NavItem[],
   hero: {
-    title: 'Replica del sitio del Figma',
-    subtitle: 'Sustituye con textos reales y assets exportados del Figma Make.',
-    primary: { label: 'Ver secciones', href: '#features' },
-    secondary: { label: 'Ver galería', href: '#gallery' },
+    title: 'Innovación y excelencia en cirugía cardiovascular, al servicio de cada paciente',
+    subtitle: 'Ofrecemos tratamientos quirúrgicos de alta complejidad con una mirada integral, orientada a resultados clínicos sostenibles y al bienestar a largo plazo.',
+    primary: { label: 'Conoce nuestros servicios', href: '#features' },
+    secondary: { label: 'Solicita una consulta', href: '#gallery' },
     image: { src: '/assets/hero-placeholder.png', alt: 'Hero placeholder' },
   } as Hero,
   features: {
