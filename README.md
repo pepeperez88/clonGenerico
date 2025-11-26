@@ -24,3 +24,12 @@ Usa `src/index.css` con directivas @tailwind.
 - src/index.css: estilos con Tailwind
 
 Reemplaza el contenido de `Home.tsx` y agrega componentes según el diseño.
+
+## Assets
+
+Se han añadido las siguientes carpetas para gestionar imágenes y otros activos:
+
+- `src/assets` — para importar imágenes desde código (ej.: `import logo from './assets/logo.png'`). Estos archivos serán procesados por Vite y empaquetados.
+- `public/assets` — para acceder directamente por URL en tiempo de ejecución (ej.: `/assets/banner.jpg`). Los archivos dentro de `public` se sirven tal cual desde la raíz.
+
+Coloca imágenes que necesites importar desde componentes en `src/assets`. Si prefieres referenciarlas por URL (sin import), ponlas en `public/assets`.

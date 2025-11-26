@@ -3,8 +3,12 @@ import { site } from '../content/site'
 export default function Hero() {
   const h = site.hero
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
-      <div>
+    <div
+      className="w-full bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url('/assets/5.svg')` }}
+    >
+      <section className="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div>
         <h1 className="text-4xl md:text-5xl font-bold leading-tight">{h.title}</h1>
         {h.subtitle && <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">{h.subtitle}</p>}
         <div className="mt-6 flex flex-wrap gap-3">
@@ -16,7 +20,8 @@ export default function Hero() {
           )}
         </div>
       </div>
-      <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-500/30" />
-    </section>
+        <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-500/30" />
+      </section>
+    </div>
   )
 }
