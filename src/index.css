@@ -3,9 +3,65 @@
 @tailwind utilities;
 
 :root {
+  /* Global font stack variable. To use SF Pro Display webfonts, add @font-face declarations below
+     and place the font files under `public/fonts/` (or host them remotely). */
+  --font-sf: 'SF Pro Display', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   color-scheme: light dark;
 }
 
 body {
+  font-family: var(--font-sf);
   @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+}
+
+/* Example @font-face (commented). If you have the SF Pro Display files, place them in public/fonts
+   and uncomment/edit the lines below to load them locally. */
+/*
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SFProDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SFProDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* Service numbers and list marker styles used by second-services */
+.services-num {
+  font-family: var(--font-sf);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 150%;
+  color: var(--Text-primary, #000000);
+  margin-bottom: 8px;
+}
+
+.services-list {
+  padding-left: 18px;
+  margin-top: 0;
+}
+.services-list li {
+  font-family: var(--font-sf);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--Text-primary, #000000);
+  margin-bottom: 6px;
+}
+.services-list {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+.services-list li::marker {
+  color: var(--Text-primary, #000000);
+  font-size: 10px;
+  opacity: 1;
 }

@@ -13,7 +13,7 @@ export default function Hero() {
 
   return (
     <section className="max-w-6xl mx-auto px-4 py-0 grid md:grid-cols-2 gap-10 items-center h-[625px]">
-      <div className='w-[808px]' style={{ fontFamily: "'SF Pro Display', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial" }}>
+      <div className='w-[808px]'>
         <h1 className="text-4xl md:text-5xl font-bold leading-tight">{h.title}</h1>
         {h.subtitle && <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">{h.subtitle}</p>}
         <div className="mt-6 flex flex-wrap gap-3">

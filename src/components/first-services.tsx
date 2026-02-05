@@ -1,3 +1,5 @@
+import SecondServices from './second-services'
+
 export default function FirstServices() {
   const services = [
     { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg' },
@@ -7,12 +9,11 @@ export default function FirstServices() {
   ]
 
   return (
-    <section id="services-hero">
+    <section id="services-hero" style={{ background: 'linear-gradient(180deg, #F9F8F6 0%, #F8F8FA 100%)' }}>
       <div className="w-full bg-[url('/assets/doctores_servicios.svg')] bg-cover bg-center bg-no-repeat">
         <div className="w-full h-[360px] md:h-[420px] lg:h-[483px]" />
       </div>
-
-      <div style={{ background: 'linear-gradient(180deg, #F9F8F6 0%, #F8F8FA 100%)' }} className="w-full">
+      <div className="w-full">
         <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl md:text-3xl font-semibold">Categorías</h2>
@@ -33,7 +34,6 @@ export default function FirstServices() {
                   background: 'transparent',
                   padding: '8px 12px',
                   paddingLeft: 44,
-                  fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial',
                   fontWeight: 400,
                   color: '#0F172B',
                   outline: 'none',
@@ -54,7 +54,6 @@ export default function FirstServices() {
                 <h3
                   className="mb-2"
                   style={{
-                    fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial',
                     fontWeight: 500,
                     fontSize: '24px',
                     lineHeight: '140%',
@@ -74,8 +73,8 @@ export default function FirstServices() {
                   className="inline-flex items-center rounded-md px-4 py-2 text-white"
                   style={{
                     color: '#233B77',
-                    fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial',
                     fontWeight: 400,
+                    paddingLeft: 0,
                     fontSize: '16px',
                     lineHeight: '150%',
                     letterSpacing: '0%',
@@ -90,6 +89,8 @@ export default function FirstServices() {
         </div>
         </div>
       </div>
+      
+      <SecondServices />
     </section>
   )
 }
