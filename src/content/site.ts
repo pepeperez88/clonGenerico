@@ -11,6 +11,14 @@ export type Feature = { title: string; description?: string; image?: { src: stri
 export type GalleryItem = { src: string; alt?: string }
 export type About = { heading: string; body: string }
 export type ScheduleItem = { time: string; title: string; description?: string }
+export type ServiceCard = { title: string; icon: string; href: string }
+export type ServicesSection = {
+  pill: string
+  heading: string
+  body: string
+  items: ServiceCard[]
+  cta: CTA
+}
 export type Speaker = { name: string; role?: string; photo?: string; bio?: string; socials?: { label: string; href: string }[] }
 export type Sponsor = { name: string; logo?: string; href?: string; tier?: 'gold' | 'silver' | 'bronze' }
 export type FAQItem = { q: string; a: string }
@@ -47,6 +55,18 @@ export const site = {
     heading: 'Atención cardiovascular con impacto real',
     body: 'Un equipo preparado para brindar atención en cirugía cardiovascular, torácica, y vascular periférica.'
   } as About,
+  services: {
+    pill: 'Servicios',
+    heading: 'Soluciones Quirúrgicas',
+    body: 'Brindamos soluciones quirúrgicas de alta precisión para una amplia gama de patologías\ncardiovasculares, enfocándonos en resultados óptimos y atención integral.',
+    items: [
+      { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios' },
+      { title: 'Cirugía Vascular\nPeriférica', icon: '/assets/icons/vascular-icon.svg', href: '/servicios' },
+      { title: 'Cirugía Cardíaca', icon: '/assets/icons/corazon-icon.svg', href: '/servicios' },
+      { title: 'Otros Servicios\nEspecializados', icon: '/assets/icons/escudo-icon.svg', href: '/servicios' },
+    ] as ServiceCard[],
+    cta: { label: 'Ver Todos Los Servicios', href: '/servicios' },
+  } as ServicesSection,
   schedule: {
     heading: 'Agenda',
     items: [

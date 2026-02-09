@@ -74,7 +74,8 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative w-full px-4 py-16 lg:min-h-[540px] bg-gradient-to-br from-[#f6efe7] via-[#f9fbff] to-[#e4f1ff]"
+      className="relative w-full px-4 py-16 lg:min-h-[540px]"
+      style={{ background: 'linear-gradient(0.5deg, #FFFFFF 54.35%, #E6D4C8 117.87%)' }}
     >
       {/* Tarjeta lateral fija solo en desktop, fuera del flujo del contenido centrado */}
       <div className="hidden lg:block absolute left-8 top-12">
@@ -116,7 +117,7 @@ export default function About() {
             onPointerEnter={handlePointerEnter}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            className="mb-6 flex items-center justify-center w-[320px] h-[320px] md:w-[380px] md:h-[380px] lg:w-[440px] lg:h-[440px]"
+            className="relative mb-6 flex items-center justify-center w-[320px] h-[320px] md:w-[380px] md:h-[380px] lg:w-[440px] lg:h-[440px]"
             style={{
               transform:
                 'perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
@@ -124,6 +125,18 @@ export default function About() {
               willChange: 'transform',
             }}
           >
+            <div
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <div
+                className="w-[340px] h-[340px] md:w-[400px] md:h-[400px] lg:w-[460px] lg:h-[460px] rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(50% 50% at 50% 50%, rgba(42, 153, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%)',
+                }}
+              />
+            </div>
             <div className="heartbeat">
               <img
                 src="src/assets/corazao.png"
