@@ -1,12 +1,138 @@
+import { useRef } from 'react'
 import { site } from '../content/site'
 
 export default function About() {
   const a = site.about
+  const tiltRef = useRef<HTMLDivElement | null>(null)
   if (!a) return null
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return
+    const el = tiltRef.current
+    if (!el) return
+
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width // 0..1
+    const py = (e.clientY - rect.top) / rect.height // 0..1
+
+    const rotateY = (px - 0.5) * 18
+    const rotateX = -(py - 0.5) * 18
+
+    el.style.setProperty('--rx', `${rotateX}deg`)
+    el.style.setProperty('--ry', `${rotateY}deg`)
+  }
+
+  const handlePointerLeave = () => {
+    const el = tiltRef.current
+    if (!el) return
+    el.style.setProperty('--rx', `0deg`)
+    el.style.setProperty('--ry', `0deg`)
+  }
+
   return (
-    <section id="about" className="max-w-6xl mx-auto px-4 py-16">
-      <h2 className="text-2xl md:text-3xl font-semibold">{a.heading}</h2>
-      <p className="mt-3 text-gray-700 dark:text-gray-300 max-w-3xl">{a.body}</p>
+    <section
+      id="about"
+      className="relative w-full px-4 py-16 lg:min-h-[540px] bg-gradient-to-br from-[#f6efe7] via-[#f9fbff] to-[#e4f1ff]"
+    >
+      {/* Tarjeta lateral fija solo en desktop, fuera del flujo del contenido centrado */}
+      <div className="hidden lg:block absolute left-8 top-12">
+        <div className="flex flex-col justify-between w-[255px] h-[470px] rounded-3xl bg-white shadow-xl overflow-hidden border border-gray-200">
+          <div className="p-4 bg-gradient-to-b from-[#e5f0ff] to-white">
+            <img
+              src="src/assets/root.png"
+              alt="ROOT"
+              className="h-6 mb-3 object-contain"
+            />
+            <h1 className="mt-1 text-[22px] font-semibold text-[#1B579F] leading-snug">
+              Venta de Insumos Médicos
+            </h1>
+            <p className="mt-2 text-[14px] text-[#1B579F] leading-snug">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in
+              eros elementum tristique.
+            </p>
+            <button
+              type="button"
+              className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-md bg-slate-900 text-xs font-medium text-white"
+            >
+              Contacto
+            </button>
+          </div>
+          <div className="w-[255px] h-[205px] overflow-hidden mx-auto">
+            <img
+              src="/assets/doctores_servicios.svg"
+              alt="Insumos médicos"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Contenido central siempre centrado */}
+      <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
+          <div
+            ref={tiltRef}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            className="mb-6"
+            style={{
+              transform:
+                'perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
+              transition: 'transform 120ms ease-out',
+              transformStyle: 'preserve-3d',
+              willChange: 'transform',
+            }}
+          >
+            <img
+              src="src/assets/corazao.png"
+              alt="Corazón"
+              className="w-[230px] md:w-[270px] lg:w-[320px] object-contain"
+              style={{ transform: 'translateZ(35px)' }}
+            />
+          </div>
+          <h2
+            className="text-3xl md:text-5xl font-semibold leading-tight bg-gradient-to-r from-[#0F172B] to-[#1F73C0] bg-clip-text text-transparent"
+          >
+            {a.heading}
+          </h2>
+          <p className="mt-4 text-base md:text-lg text-gray-600 max-w-2xl">
+            {a.body}
+          </p>
+
+          <div className="mt-12 grid w-full max-w-5xl gap-8 text-center md:grid-cols-4">
+          <div>
+            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
+              <img src="/assets/icons/escudo-icon.svg" alt="Especialistas líderes" className="h-5 w-5" />
+            </div>
+            <p className="text-xs md:text-sm text-slate-600">
+              Especialistas líderes en cirugía cardiovascular mínimamente invasiva
+            </p>
+          </div>
+          <div>
+            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
+              <img src="/assets/icons/torax-icon.svg" alt="Tecnología de vanguardia" className="h-5 w-5" />
+            </div>
+            <p className="text-xs md:text-sm text-slate-600">
+              Tecnología de vanguardia y diagnóstico de precisión
+            </p>
+          </div>
+          <div>
+            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
+              <img src="/assets/icons/corazon-icon.svg" alt="Cuidado integral" className="h-5 w-5" />
+            </div>
+            <p className="text-xs md:text-sm text-slate-600">
+              Cuidado integral centrado en el paciente y su familia
+            </p>
+          </div>
+          <div>
+            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
+              <img src="/assets/icons/vascular-icon.svg" alt="Resultados clínicos" className="h-5 w-5" />
+            </div>
+            <p className="text-xs md:text-sm text-slate-600">
+              Reconocidos internacionalmente por nuestros resultados clínicos
+            </p>
+          </div>
+          </div>
+        </div>
     </section>
   )
 }

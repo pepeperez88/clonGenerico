@@ -44,8 +44,8 @@ export const site = {
     ] as Feature[],
   },
   about: {
-    heading: 'Sobre el evento',
-    body: 'Descripción del evento, objetivos y propuesta de valor. Reemplazar por el texto del Figma.'
+    heading: 'Atención cardiovascular con impacto real',
+    body: 'Un equipo preparado para brindar atención en cirugía cardiovascular, torácica, y vascular periférica.'
   } as About,
   schedule: {
     heading: 'Agenda',
