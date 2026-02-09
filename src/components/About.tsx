@@ -1,12 +1,56 @@
-import { useRef } from 'react'
+import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { site } from '../content/site'
 
 export default function About() {
   const a = site.about
   const tiltRef = useRef<HTMLDivElement | null>(null)
+  const tiltRafRef = useRef<number | null>(null)
+  const tiltHoveringRef = useRef(false)
+  const tiltTargetRef = useRef({ rx: 0, ry: 0 })
+  const tiltCurrentRef = useRef({ rx: 0, ry: 0 })
   if (!a) return null
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const startTiltLoop = () => {
+    if (tiltRafRef.current != null) return
+
+    const step = () => {
+      const el = tiltRef.current
+      if (!el) {
+        tiltRafRef.current = null
+        return
+      }
+
+      const current = tiltCurrentRef.current
+      const target = tiltTargetRef.current
+
+      const smoothing = 0.14
+      current.rx += (target.rx - current.rx) * smoothing
+      current.ry += (target.ry - current.ry) * smoothing
+
+      el.style.setProperty('--rx', `${current.rx.toFixed(2)}deg`)
+      el.style.setProperty('--ry', `${current.ry.toFixed(2)}deg`)
+
+      const closeToTarget =
+        Math.abs(target.rx - current.rx) < 0.05 && Math.abs(target.ry - current.ry) < 0.05
+
+      if (!tiltHoveringRef.current && closeToTarget) {
+        tiltRafRef.current = null
+        return
+      }
+
+      tiltRafRef.current = requestAnimationFrame(step)
+    }
+
+    tiltRafRef.current = requestAnimationFrame(step)
+  }
+
+  const handlePointerEnter = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return
+    tiltHoveringRef.current = true
+    startTiltLoop()
+  }
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType && e.pointerType !== 'mouse') return
     const el = tiltRef.current
     if (!el) return
@@ -15,18 +59,16 @@ export default function About() {
     const px = (e.clientX - rect.left) / rect.width // 0..1
     const py = (e.clientY - rect.top) / rect.height // 0..1
 
-    const rotateY = (px - 0.5) * 18
-    const rotateX = -(py - 0.5) * 18
-
-    el.style.setProperty('--rx', `${rotateX}deg`)
-    el.style.setProperty('--ry', `${rotateY}deg`)
+    tiltTargetRef.current.ry = (px - 0.5) * 26
+    tiltTargetRef.current.rx = -(py - 0.5) * 26
+    startTiltLoop()
   }
 
   const handlePointerLeave = () => {
-    const el = tiltRef.current
-    if (!el) return
-    el.style.setProperty('--rx', `0deg`)
-    el.style.setProperty('--ry', `0deg`)
+    tiltHoveringRef.current = false
+    tiltTargetRef.current.rx = 0
+    tiltTargetRef.current.ry = 0
+    startTiltLoop()
   }
 
   return (
@@ -71,23 +113,25 @@ export default function About() {
       <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
           <div
             ref={tiltRef}
+            onPointerEnter={handlePointerEnter}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            className="mb-6"
+            className="mb-6 flex items-center justify-center w-[320px] h-[320px] md:w-[380px] md:h-[380px] lg:w-[440px] lg:h-[440px]"
             style={{
               transform:
                 'perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
-              transition: 'transform 120ms ease-out',
               transformStyle: 'preserve-3d',
               willChange: 'transform',
             }}
           >
-            <img
-              src="src/assets/corazao.png"
-              alt="Corazón"
-              className="w-[230px] md:w-[270px] lg:w-[320px] object-contain"
-              style={{ transform: 'translateZ(35px)' }}
-            />
+            <div className="heartbeat">
+              <img
+                src="src/assets/corazao.png"
+                alt="Corazón"
+                className="w-[230px] md:w-[270px] lg:w-[320px] object-contain"
+                style={{ transform: 'translateZ(35px)' }}
+              />
+            </div>
           </div>
           <h2
             className="text-3xl md:text-5xl font-semibold leading-tight bg-gradient-to-r from-[#0F172B] to-[#1F73C0] bg-clip-text text-transparent"
@@ -100,32 +144,32 @@ export default function About() {
 
           <div className="mt-12 grid w-full max-w-5xl gap-8 text-center md:grid-cols-4">
           <div>
-            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
-              <img src="/assets/icons/escudo-icon.svg" alt="Especialistas líderes" className="h-5 w-5" />
+            <div className="mx-auto mb-3 h-9 w-9 flex items-center justify-center">
+              <img src="src/assets/diamond_shine.png" alt="Especialistas líderes" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Especialistas líderes en cirugía cardiovascular mínimamente invasiva
             </p>
           </div>
           <div>
-            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
-              <img src="/assets/icons/torax-icon.svg" alt="Tecnología de vanguardia" className="h-5 w-5" />
+            <div className="mx-auto mb-3 h-9 w-9 flex items-center justify-center">
+              <img src="src/assets/trackpad_input.png" alt="Tecnología de vanguardia" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Tecnología de vanguardia y diagnóstico de precisión
             </p>
           </div>
           <div>
-            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
-              <img src="/assets/icons/corazon-icon.svg" alt="Cuidado integral" className="h-5 w-5" />
+            <div className="mx-auto mb-3 h-9 w-9  flex items-center justify-center">
+              <img src="src/assets/cardiology.png" alt="Cuidado integral" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Cuidado integral centrado en el paciente y su familia
             </p>
           </div>
           <div>
-            <div className="mx-auto mb-3 h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center">
-              <img src="/assets/icons/vascular-icon.svg" alt="Resultados clínicos" className="h-5 w-5" />
+            <div className="mx-auto mb-3 h-9 w-9  flex items-center justify-center">
+              <img src="src/assets/trophy.png" alt="Resultados clínicos" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Reconocidos internacionalmente por nuestros resultados clínicos
