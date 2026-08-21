@@ -8,7 +8,7 @@ export default function Footer() {
         {site.footer.links?.length ? (
           <nav className="flex gap-4">
             {site.footer.links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-blue-600">{l.label}</a>
+              <a key={`${l.href}-${l.label}`} href={l.href} className="hover:text-blue-600">{l.label}</a>
             ))}
           </nav>
         ) : null}
