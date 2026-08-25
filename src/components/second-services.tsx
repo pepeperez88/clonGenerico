@@ -80,6 +80,39 @@ const cardiacColumns = [
   },
 ]
 
+const specializedColumns = [
+  {
+    number: '01',
+    heading: '',
+    items: ['Corrección de Aneurisma de la aorta Torácica y/o Abdominal, técnica abierta o endovascular.'],
+  },
+  {
+    number: '02',
+    heading: '',
+    items: ['Procedimiento Híbridos sobre la arteria aorta torácica y/o Abdominal.'],
+  },
+  {
+    number: '03',
+    heading: '',
+    items: ['Cirugía de revascularización de miembros superiores y /o inferiores (Puentes femoropoplíteos, puentes subclavios-carotideos).'],
+  },
+  {
+    number: '04',
+    heading: '',
+    items: ['Cirugía de las arterias carótidas.'],
+  },
+  {
+    number: '05',
+    heading: '',
+    items: ['Resección de tumores vasculares.'],
+  },
+  {
+    number: '06',
+    heading: '',
+    items: ['Embolectomías periféricas guiadas por ecocardiografía y/o fluoroscopia con catéter de fogarty.'],
+  },
+]
+
 export default function SecondServices() {
   return (
     <div className="pb-8">
@@ -108,6 +141,15 @@ export default function SecondServices() {
         variant="cardiac"
         taglines={['Tagline', 'Tagline', 'Tagline']}
         columns={cardiacColumns}
+      />
+
+      <SpecialtySection
+        title="Otros Servicios Especializados"
+        subtitle="Procedimiento sobre la arteria aorta y sus ramas"
+        accent="e"
+        variant="specialized"
+        taglines={['Tagline', 'Tagline', 'Tagline']}
+        columns={specializedColumns}
       />
     </div>
   )

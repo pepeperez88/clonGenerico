@@ -8,7 +8,7 @@ type SpecialtySectionProps = {
   title: string
   subtitle: string
   accent: string
-  variant: 'thoracic' | 'vascular' | 'cardiac'
+  variant: 'thoracic' | 'vascular' | 'cardiac' | 'specialized'
   taglines?: string[]
   columns: SpecialtyColumn[]
 }
@@ -23,7 +23,8 @@ export default function SpecialtySection({
 }: SpecialtySectionProps) {
   const isVascular = variant === 'vascular'
   const isCardiac = variant === 'cardiac'
-  const isParagraphList = isVascular || isCardiac
+  const isSpecialized = variant === 'specialized'
+  const isParagraphList = isVascular || isCardiac || isSpecialized
 
   return (
     <section className="mx-auto mt-8 w-full max-w-[1312px] px-4">
@@ -79,7 +80,15 @@ export default function SpecialtySection({
           }}
         >
           <img
-            src={isVascular ? '/assets/svg/hematology.svg' : isCardiac ? '/assets/svg/heart.svg' : '/assets/svg/rib_cage.svg'}
+            src={
+              isVascular
+                ? '/assets/svg/hematology.svg'
+                : isCardiac
+                  ? '/assets/svg/heart.svg'
+                  : isSpecialized
+                    ? '/assets/svg/shield.svg'
+                    : '/assets/svg/rib_cage.svg'
+            }
             alt={title}
             style={{
               display: 'block',
@@ -88,7 +97,7 @@ export default function SpecialtySection({
               objectFit: 'contain',
               objectPosition: 'center',
               pointerEvents: 'none',
-              transform: isVascular ? 'scale(1.05)' : isCardiac ? 'scale(1.08)' : 'none',
+              transform: isVascular ? 'scale(1.05)' : isCardiac ? 'scale(1.08)' : isSpecialized ? 'scale(1.04)' : 'none',
             }}
           />
         </div>
@@ -139,7 +148,7 @@ export default function SpecialtySection({
           {subtitle}
         </h2>
 
-        <div className="flex flex-wrap -mx-4">
+        <div className="flex flex-wrap -mx-4" style={{ rowGap: 40 }}>
           {columns.map((col) => (
             <div key={col.number} className="px-4 w-full sm:w-1/2 lg:w-1/4">
               <div style={{ marginBottom: 12 }}>
@@ -169,9 +178,21 @@ export default function SpecialtySection({
               </h4>
 
               {isParagraphList ? (
-                <div style={{ margin: 0, color: '#0F172B', fontSize: 14, lineHeight: '1.6' }}>
+                <div style={{ margin: 0, color: '#000000', fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif', fontWeight: 400, fontSize: 16, lineHeight: '150%', letterSpacing: '0%' }}>
                   {col.items.map((item, index) => (
-                    <p key={`${col.number}-${index}`} style={{ margin: 0, marginBottom: index === col.items.length - 1 ? 0 : 6 }}>
+                    <p
+                      key={`${col.number}-${index}`}
+                      style={{
+                        margin: 0,
+                        marginBottom: index === col.items.length - 1 ? 0 : 6,
+                        fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif',
+                        fontWeight: 400,
+                        fontSize: 16,
+                        lineHeight: '150%',
+                        letterSpacing: '0%',
+                        color: '#000000',
+                      }}
+                    >
                       {item}
                     </p>
                   ))}
@@ -181,15 +202,29 @@ export default function SpecialtySection({
                   style={{
                     margin: 0,
                     paddingLeft: 18,
-                    color: '#0F172B',
-                    fontSize: 14,
-                    lineHeight: '1.6',
+                    color: '#000000',
+                    fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif',
+                    fontWeight: 400,
+                    fontSize: 16,
+                    lineHeight: '150%',
+                    letterSpacing: '0%',
                     listStyleType: 'disc',
                     listStylePosition: 'outside',
                   }}
                 >
                   {col.items.map((item, index) => (
-                    <li key={`${col.number}-${index}`} style={{ marginBottom: index === col.items.length - 1 ? 0 : 6 }}>
+                    <li
+                      key={`${col.number}-${index}`}
+                      style={{
+                        marginBottom: index === col.items.length - 1 ? 0 : 6,
+                        color: '#000000',
+                        fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif',
+                        fontWeight: 400,
+                        fontSize: 16,
+                        lineHeight: '150%',
+                        letterSpacing: '0%',
+                      }}
+                    >
                       {item}
                     </li>
                   ))}
