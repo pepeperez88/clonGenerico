@@ -10,7 +10,7 @@ export default function Schedule() {
       className="w-full"
       style={{ background: 'linear-gradient(360deg, #EBF5FF 36.67%, #FFFFFF 100%)' }}
     >
-      <div className="max-w-6xl mx-auto px-4 py-20">
+      <div className="mx-auto max-w-[1328px] px-4 py-20">
         <div className="flex flex-col items-center text-center">
           <div className="inline-flex items-center justify-center rounded-full bg-[#0F172B] px-3 py-1 text-[12px] font-medium text-white">
             {s.pill}
@@ -24,25 +24,23 @@ export default function Schedule() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {s.items.map((it, i) => (
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {s.items.map((it) => (
             <div
               key={it.title}
-              className="rounded-2xl p-8 flex flex-col justify-between min-h-[260px] border border-white bg-[#F8F8F84D] hover:bg-white transition-colors duration-200"
+              className="flex h-[371px] flex-col justify-between rounded-2xl border border-white bg-[#F8F8F84D] p-8 transition-colors duration-200 hover:bg-white"
             >
-              <div>
-                <div className="mx-auto mb-10 flex h-16 w-16 items-center justify-center">
-                  <img src={it.icon} alt="" className="h-16 w-16" />
-                </div>
-
-                <h3 className="text-left text-[16px] font-medium leading-snug text-[#1B579F] whitespace-pre-line">
-                  {it.title}
-                </h3>
+              <div className="flex h-[160px] items-start justify-center">
+                <img src={it.icon} alt="" className="h-[120px] w-[120px]" />
               </div>
+
+              <h3 className="text-left text-[16px] font-medium leading-snug text-[#1B579F] whitespace-pre-line">
+                {it.title}
+              </h3>
 
               <a
                 href={it.href}
-                className="mt-8 inline-flex items-center text-left text-[12px] font-medium text-[#1B579F]"
+                className="mt-5 inline-flex items-center text-left text-[12px] font-medium text-[#1B579F]"
               >
                 <span>Saber más</span>
                 <img

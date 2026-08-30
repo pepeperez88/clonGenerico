@@ -1,3 +1,7 @@
+import cnPhoto from '../assets/CN.jpg'
+import omPhoto from '../assets/OM.png'
+import sbPhoto from '../assets/SB.jpg'
+
 export type NavItem = { label: string; href: string }
 export type CTA = { label: string; href: string }
 export type Hero = {
@@ -30,10 +34,10 @@ export const site = {
   { label: 'Inicio', href: '/' },
   { label: 'Servicios', href: '/servicios' },
   { label: 'Equipo Médico', href: '#schedule' },
-  { label: 'Testimonios', href: '#speakers' },
+  { label: 'Testimonios', href: '#testimonials' },
   { label: 'Para el paciente', href: '#sponsors' },
-  { label: 'Recursos', href: '#faq' },
-  { label: 'Eventos', href: '#contact' },
+  { label: 'Recursos', href: '#resources' },
+  { label: 'Eventos', href: '#upcoming-events' },
   ] as NavItem[],
   hero: {
     title: 'Innovación y excelencia en cirugía cardiovascular, al servicio de cada paciente',
@@ -61,9 +65,8 @@ export const site = {
     body: 'Brindamos soluciones quirúrgicas de alta precisión para una amplia gama de patologías\ncardiovasculares, enfocándonos en resultados óptimos y atención integral.',
     items: [
       { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios' },
-      { title: 'Cirugía Vascular\nPeriférica', icon: '/assets/icons/vascular-icon.svg', href: '/servicios' },
+      { title: 'Cirugía Vascular Periférica', icon: '/assets/icons/vascular-icon.svg', href: '/servicios' },
       { title: 'Cirugía Cardíaca', icon: '/assets/icons/corazon-icon.svg', href: '/servicios' },
-      { title: 'Otros Servicios\nEspecializados', icon: '/assets/icons/escudo-icon.svg', href: '/servicios' },
     ] as ServiceCard[],
     cta: { label: 'Ver Todos Los Servicios', href: '/servicios' },
   } as ServicesSection,
@@ -76,11 +79,12 @@ export const site = {
     ] as ScheduleItem[],
   },
   speakers: {
-    heading: 'Speakers',
+    heading: 'Nuestro Equipo Médico',
+    subheading: 'Comprometidos con la excelencia quirúrgica, la formación continua y la atención integral del paciente cardiovascular.',
     items: [
-      { name: 'Nombre Ponente 1', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s1.png' },
-      { name: 'Nombre Ponente 2', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s2.png' },
-      { name: 'Nombre Ponente 3', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s3.png' },
+      { name: 'Dr. Orlando Moreno', role: 'Cirugía Cardiotorácica', photo: omPhoto },
+      { name: 'Dr. Chadi Nasser', role: 'Cirugía Cardiovascular', photo: cnPhoto },
+      { name: 'Dr. Salvatore Bibbo', role: 'Cirugía Cardiovascular', photo: sbPhoto },
     ] as Speaker[],
   },
   sponsors: {
@@ -113,7 +117,7 @@ export const site = {
     heading: 'Reserva tu lugar',
     subheading: 'Llamado a la acción según Figma.',
     primary: { label: 'Registrarme', href: '#' },
-    secondary: { label: 'Más info', href: '#faq' },
+    secondary: { label: 'Más info', href: '#upcoming-events' },
   },
   footer: {
     copyright: `© ${new Date().getFullYear()} Brand`,

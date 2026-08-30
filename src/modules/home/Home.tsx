@@ -2,12 +2,11 @@ import Hero from '../../components/Hero'
 import About from '../../components/About'
 import Schedule from '../../components/Schedule'
 import Speakers from '../../components/Speakers'
-import Sponsors from '../../components/Sponsors'
-import Features from '../../components/Features'
-import Gallery from '../../components/Gallery'
-import FAQ from '../../components/FAQ'
-import Contact from '../../components/Contact'
-import CTA from '../../components/CTA'
+import Testimonials from '../../components/Testimonials'
+import MedicalCenter from '../../components/MedicalCenter'
+import Resources from '../../components/Resources'
+import UpcomingEvents from '../../components/UpcomingEvents'
+import AppointmentOnboarding from '../../components/AppointmentOnboarding'
 
 export default function Home() {
   return (
@@ -16,12 +15,11 @@ export default function Home() {
   <About />
   <Schedule />
   <Speakers />
-  <Sponsors />
-      <Features />
-      <Gallery />
-  <FAQ />
-  <Contact />
-  <CTA />
+  <Testimonials />
+      <MedicalCenter />
+      <Resources />
+        <UpcomingEvents />
+      <AppointmentOnboarding />
     </>
   )
 }
