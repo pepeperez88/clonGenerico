@@ -1,4 +1,5 @@
 import SecondServices from './second-services'
+import Testimonials from './Testimonials'
 
 export default function FirstServices() {
   const services = [
@@ -91,6 +92,7 @@ export default function FirstServices() {
       </div>
       
       <SecondServices />
+      <Testimonials />
     </section>
   )
 }
