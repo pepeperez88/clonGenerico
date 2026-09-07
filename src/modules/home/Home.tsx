@@ -3,6 +3,7 @@ import About from '../../components/About'
 import Schedule from '../../components/Schedule'
 import Speakers from '../../components/Speakers'
 import Testimonials from '../../components/Testimonials'
+import FAQ from '../../components/FAQ'
 import MedicalCenter from '../../components/MedicalCenter'
 import Resources from '../../components/Resources'
 import UpcomingEvents from '../../components/UpcomingEvents'
@@ -16,6 +17,7 @@ export default function Home() {
   <Schedule />
   <Speakers />
   <Testimonials />
+      <FAQ />
       <MedicalCenter />
       <Resources />
         <UpcomingEvents />

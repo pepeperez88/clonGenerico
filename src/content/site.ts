@@ -103,8 +103,10 @@ export const site = {
   faq: {
     heading: 'Preguntas frecuentes',
     items: [
-      { q: '¿Dónde es el evento?', a: 'Añade dirección/ciudad/venue del Figma.' },
-      { q: '¿Cuál es el horario?', a: 'Incluye agenda detallada.' },
+      { q: '¿Qué servicios ofrece el centro médico?', a: 'Ofrecemos atención integral en cirugía cardiovascular, torácica y vascular periférica, con un equipo médico especializado.' },
+      { q: '¿Cómo puedo solicitar una consulta?', a: 'Puedes contactarnos mediante el formulario de contacto para coordinar una consulta y recibir orientación sobre tu caso.' },
+      { q: '¿Qué debo llevar a mi primera consulta?', a: 'Te recomendamos llevar tus estudios médicos recientes, informes previos y una lista de los medicamentos que utilizas actualmente.' },
+      { q: '¿Atienden urgencias?', a: 'Para una urgencia médica debes acudir al servicio de emergencias más cercano o llamar al número local de emergencias.' },
     ] as FAQItem[],
   },
   contact: {
