@@ -12,7 +12,9 @@ export default function Navbar() {
   return (
     <header className={headerClass}>
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <NavLink to="/" className="font-semibold text-lg">{site.brand}</NavLink>
+        <NavLink to="/" className="font-semibold text-lg">
+          <img src={show ? '/assets/svg/header_logo_white.svg' : '/assets/svg/heade_logo.svg'} alt={site.brand} className="h-8" />
+        </NavLink>
         <nav className="hidden md:flex gap-5 text-sm">
           {site.nav.map((item) => (
             item.href.startsWith('#') ? (
