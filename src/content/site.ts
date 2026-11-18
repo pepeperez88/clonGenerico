@@ -31,13 +31,10 @@ export type Contact = { email?: string; phone?: string; addressLines?: string[];
 export const site = {
   brand: 'Brand',
   nav: [
-  { label: 'Inicio', href: '/' },
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Equipo Médico', href: '#schedule' },
-  { label: 'Testimonios', href: '#testimonials' },
-  { label: 'Para el paciente', href: '#sponsors' },
-  { label: 'Recursos', href: '#resources' },
-  { label: 'Eventos', href: '#upcoming-events' },
+    { label: 'Servicios', href: '/servicios' },
+    { label: 'Nosotros', href: '#about' },
+    { label: 'Pacientes', href: '#testimonials' },
+    { label: 'Educación y Recursos', href: '#resources' },
   ] as NavItem[],
   hero: {
     title: 'Innovación y excelencia en cirugía cardiovascular, al servicio de cada paciente',

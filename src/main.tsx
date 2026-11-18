@@ -5,6 +5,7 @@ import './index.css'
 import RootLayout from './modules/layout/RootLayout'
 import Home from './modules/home/Home'
 import Services from './modules/services/Services'
+import Imc from './modules/imc/Imc'
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'servicios', element: <Services /> },
+      { path: 'imc', element: <Imc /> },
     ],
   },
 ])

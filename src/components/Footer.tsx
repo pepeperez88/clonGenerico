@@ -3,8 +3,8 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-[#F5F0F0] px-6 py-12 text-[14px] font-normal leading-[150%] tracking-[0] text-[#0F172B] md:px-16 md:py-14">
       <span className="pointer-events-none absolute -bottom-28 left-[22%] select-none text-[390px] font-semibold leading-none tracking-[-0.12em] text-[#EDE4E4]" aria-hidden="true">SCC</span>
       <div className="relative z-10 mx-auto max-w-[1312px]">
-        <div className="grid gap-10 md:grid-cols-2 md:gap-8 min-[1200px]:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] min-[1200px]:gap-10">
-          <div>
+        <div className="grid grid-cols-2 gap-x-7 gap-y-10 md:gap-8 min-[1200px]:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] min-[1200px]:gap-10">
+          <div className="col-span-2 md:col-span-1">
             <div className="inline-flex bg-[#0F172B] px-1.5 py-0.5 text-[30px] font-medium leading-none tracking-[-0.06em] text-white">SCC</div>
             <div className="mt-6 flex gap-2" aria-label="Redes sociales">
               {['f', '◎', '♥', 'in'].map((social) => (
