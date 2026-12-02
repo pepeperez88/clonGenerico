@@ -60,7 +60,7 @@ export default function Ecmo() {
       <section className="px-4 pb-8 pt-4 md:px-8 md:pb-10">
         <div className="relative mx-auto min-h-[424px] max-w-[1312px] overflow-hidden rounded-[14px] bg-[#182538]">
           <img
-            src="/assets/svg/header_EC.png"
+            src="/assets/img/header_EC.png"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover"
