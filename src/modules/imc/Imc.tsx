@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import './imc.css'
 
 type Sex = 'male' | 'female'
 
@@ -6,7 +7,13 @@ type BmiResult = {
   value: number
   category: 'Bajo peso' | 'Peso normal' | 'Sobrepeso' | 'Obesidad'
   message: string
-  range: string
+}
+
+const bmiRanges: Record<BmiResult['category'], { range: string; color: string }> = {
+  'Bajo peso': { range: 'Menos de 18.5', color: '#58B0E2' },
+  'Peso normal': { range: '18.5 - 24.9', color: '#49B451' },
+  Sobrepeso: { range: '25.0 - 29.9', color: '#F89729' },
+  Obesidad: { range: '30 o más', color: '#CE2830' },
 }
 
 const healthTips = [
@@ -54,7 +61,6 @@ function getBmiResult(weight: number, height: number): BmiResult {
     return {
       value,
       category: 'Bajo peso',
-      range: 'Menos de 18.5',
       message: 'Tu resultado está por debajo del rango recomendado. Una valoración profesional puede ayudarte a identificar si necesitas ajustar tu alimentación o realizar otros controles.',
     }
   }
@@ -63,7 +69,6 @@ function getBmiResult(weight: number, height: number): BmiResult {
     return {
       value,
       category: 'Peso normal',
-      range: '18.5 - 24.9',
       message: 'Tu resultado se encuentra dentro del rango considerado saludable para la mayoría de las personas adultas. Mantener hábitos equilibrados ayuda a cuidar este resultado.',
     }
   }
@@ -72,7 +77,6 @@ function getBmiResult(weight: number, height: number): BmiResult {
     return {
       value,
       category: 'Sobrepeso',
-      range: '25.0 - 29.9',
       message: 'Tu resultado se encuentra por encima del rango de referencia. Pequeños cambios sostenibles y una valoración médica pueden orientar el siguiente paso adecuado para ti.',
     }
   }
@@ -80,7 +84,6 @@ function getBmiResult(weight: number, height: number): BmiResult {
   return {
     value,
     category: 'Obesidad',
-    range: '30 o más',
     message: 'Tu resultado está por encima del rango recomendado. Consulta con un profesional de la salud para recibir una evaluación completa y un plan personalizado.',
   }
 }
@@ -105,17 +108,17 @@ export default function Imc() {
   return (
     <div className="bg-white text-[#0f172b]">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
-        <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8">
           <BmiIntro />
 
-          <div className="min-w-0 rounded-lg bg-white p-5 sm:p-7 lg:p-9">
+          <div className="min-w-0 rounded-lg bg-white p-5 sm:p-7 lg:p-0">
             {result ? (
               <BmiResultPanel result={result} onBack={() => setResult(null)} />
             ) : (
-              <form onSubmit={handleSubmit} className="flex h-full flex-col">
+              <form onSubmit={handleSubmit} className="flex flex-col lg:min-h-[768px]">
                 <fieldset>
-                  <legend className="text-sm font-medium text-[#243a64]">1. Selecciona tu sexo</legend>
-                  <div className="mt-3 grid grid-cols-2 gap-3">
+                  <legend className="text-base font-normal text-black">1. Selecciona tu sexo</legend>
+                  <div className="mt-4 grid grid-cols-2 gap-6">
                     <SexButton
                       active={sex === 'male'}
                       label="Hombre"
@@ -132,10 +135,10 @@ export default function Imc() {
                 </fieldset>
 
                 <div className="mt-8 sm:mt-10">
-                  <label htmlFor="height" className="text-sm font-medium text-[#243a64]">2. Especifica tu estatura en cm</label>
-                  <div className="mt-5 rounded-md border border-[#e5e9f0] bg-[#f4f7fb] px-4 py-4 sm:py-5">
-                    <output htmlFor="height" className="block text-right text-xl font-medium text-[#173766] sm:text-2xl">
-                      {height} cm
+                  <label htmlFor="height" className="text-base font-normal text-black">2. Especifica tu estatura en cm</label>
+                  <div className="relative mt-4 h-[180px] rounded-2xl bg-[#f3f4f6] px-[30px]">
+                    <output htmlFor="height" className="absolute right-[30px] top-4 rounded-lg bg-white px-[9px] py-0.5 text-center text-[30px] font-medium leading-[1.2]">
+                      <span className="bg-gradient-to-r from-[#0f172b] to-[#233b77] bg-clip-text text-transparent">{height} cm</span>
                     </output>
                     <input
                       id="height"
@@ -144,14 +147,15 @@ export default function Imc() {
                       max="220"
                       value={height}
                       onChange={(event) => updateHeight(Number(event.target.value))}
-                      className="mt-4 h-2 w-full cursor-pointer accent-[#3f75ab]"
+                      className="imc-height-slider absolute left-[30px] top-1/2 w-[calc(100%-60px)] -translate-y-1/2"
+                      style={{ backgroundImage: `linear-gradient(to right, #233b77 calc(${height - 120}% + ${12 - (height - 120) * 0.24}px), #e2e2e2 0)` }}
                     />
                   </div>
                 </div>
 
-                <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-9">
+                <div className="mt-8 grid grid-cols-2 gap-6 sm:mt-9">
                   <NumberControl
-                    label="3. Especifica tu peso"
+                    label="3. Especifica tu peso en kg"
                     unit="kg"
                     value={weight}
                     min={30}
@@ -160,7 +164,6 @@ export default function Imc() {
                   />
                   <NumberControl
                     label="4. Especifica tu edad"
-                    unit="años"
                     value={age}
                     min={18}
                     max={100}
@@ -170,7 +173,7 @@ export default function Imc() {
 
                 <button
                   type="submit"
-                  className="mt-auto w-full rounded-[4px] bg-[#173b74] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#0f2e60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173b74] focus-visible:ring-offset-2"
+                  className="mt-6 w-full rounded-[4px] bg-[#173b74] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#0f2e60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173b74] focus-visible:ring-offset-2"
                 >
                   Calcular IMC
                 </button>
@@ -201,15 +204,15 @@ function BmiIntro() {
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-10 -z-10 h-[300px] w-[300px] rounded-full border border-white/10" />
       <span aria-hidden="true" className="pointer-events-none absolute -left-28 top-20 -z-10 h-[360px] w-[360px] rounded-full border border-white/10" />
       <div className="flex w-full flex-col">
-        <h1 className="max-w-[520px] text-[32px] font-medium leading-[1.12] sm:text-[40px] lg:text-[46px]">
+        <h1 className="max-w-[414px] text-[32px] font-medium leading-[1.2] sm:text-[40px]">
           Calculadora de Índice de Masa Corporal (IMC)
         </h1>
-        <p className="mt-6 max-w-[500px] text-base leading-7 text-white/90">
+        <p className="mt-6 max-w-[480px] text-base font-normal leading-6 text-white">
           Utiliza esta herramienta para estimar tu IMC y conocer en qué rango se encuentra, según tu estatura y peso actual.
         </p>
 
         <div className="mt-auto pt-16">
-          <p className="text-base leading-7 text-white/90">
+          <p className="max-w-[480px] text-sm font-normal leading-[1.5] text-white">
             El IMC es una referencia clínica inicial. Esta calculadora está pensada para personas adultas y no reemplaza una evaluación médica personalizada.
           </p>
         </div>
@@ -224,9 +227,9 @@ function SexButton({ active, label, sex, onSelect }: { active: boolean; label: s
       type="button"
       aria-pressed={active}
       onClick={onSelect}
-      className={`flex min-h-[118px] flex-col items-center justify-center gap-3 rounded-md border px-4 py-4 text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3269a2] focus-visible:ring-offset-2 ${active ? 'border-[#3e78b1] bg-[#f0f4f8] text-[#173b74] shadow-sm' : 'border-[#e6e9ef] bg-[#f4f7fb] text-[#667085] hover:border-[#9eb9d5]'}`}
+      className={`flex h-[160px] flex-col items-center justify-center gap-4 rounded-2xl bg-[#f6f7f9] p-8 text-lg font-medium leading-[1.4] text-[#9b9b9b] transition-colors hover:bg-[#edf0f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233b77] ${active ? 'ring-2 ring-inset ring-[#233b77]' : ''}`}
     >
-      <SexIcon sex={sex} />
+      <span className="text-[#233b77]"><SexIcon sex={sex} /></span>
       <span>{label}</span>
     </button>
   )
@@ -271,17 +274,19 @@ function SexIcon({ sex }: { sex: Sex }) {
   )
 }
 
-function NumberControl({ label, unit, value, min, max, onChange }: { label: string; unit: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
+function NumberControl({ label, unit, value, min, max, onChange }: { label: string; unit?: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
   return (
     <div className="min-w-0">
-      <p className="min-h-10 text-sm font-medium text-[#243a64]">{label}</p>
-      <div className="mt-2 rounded-md border border-[#e5e9f0] bg-[#f4f7fb] p-3 text-center">
-        <div className="text-xl font-medium text-[#173766] sm:text-2xl">{value} <span className="text-base">{unit}</span></div>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <button type="button" aria-label={`Disminuir ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)} className="flex h-10 items-center justify-center rounded-full bg-transparent transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-40">
+      <p className="min-h-12 text-base font-normal text-black sm:min-h-6">{label}</p>
+      <div className="mt-4 flex h-[178px] flex-col items-center justify-center gap-6 rounded-2xl bg-[#f6f7f9] p-8 text-center">
+        <div className="w-fit rounded-lg bg-white px-[9px] py-0.5 text-[30px] font-medium leading-[1.2]">
+          <span className="bg-gradient-to-r from-[#0f172b] to-[#233b77] bg-clip-text text-transparent">{value}{unit && ` ${unit}`}</span>
+        </div>
+        <div className="flex justify-center gap-4">
+          <button type="button" aria-label={`Disminuir ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-transparent transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233b77] disabled:cursor-not-allowed disabled:opacity-40">
             <img src="/assets/svg/-.svg" alt="" aria-hidden="true" className="h-10 w-10" />
           </button>
-          <button type="button" aria-label={`Aumentar ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)} className="flex h-10 items-center justify-center rounded-full bg-transparent transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" aria-label={`Aumentar ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-transparent transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233b77] disabled:cursor-not-allowed disabled:opacity-40">
             <img src="/assets/svg/+.svg" alt="" aria-hidden="true" className="h-10 w-10" />
           </button>
         </div>
@@ -291,13 +296,7 @@ function NumberControl({ label, unit, value, min, max, onChange }: { label: stri
 }
 
 function BmiResultPanel({ result, onBack }: { result: BmiResult; onBack: () => void }) {
-  const categoryColor = result.category === 'Peso normal'
-    ? '#25a45a'
-    : result.category === 'Bajo peso'
-      ? '#4b9bd8'
-      : result.category === 'Sobrepeso'
-        ? '#e9a82f'
-        : '#df5f58'
+  const range = bmiRanges[result.category]
 
   return (
     <div aria-live="polite" className="flex h-full flex-col">
@@ -305,32 +304,28 @@ function BmiResultPanel({ result, onBack }: { result: BmiResult; onBack: () => v
         <span aria-hidden="true">‹</span> Ir atrás
       </button>
 
-      <h2 className="mt-7 text-3xl font-medium sm:text-4xl">Resultados</h2>
+      <h2 className="mt-7 bg-gradient-to-r from-[#0f172b] to-[#233b77] bg-clip-text text-[32px] font-medium leading-[1.2] text-transparent sm:text-[40px]">Resultados</h2>
 
-      <div className="mt-6 rounded-lg border border-[#dce5ef] bg-white p-6 text-center shadow-[0_8px_24px_rgba(23,59,116,0.06)] sm:p-8">
-        <strong className="block text-5xl font-medium text-[#173b74]">{result.value.toFixed(1)}</strong>
-        <p className="mt-2 text-sm text-[#42526d]">Tu IMC está en la categoría de</p>
-        <p className="mt-1 text-lg font-medium text-[#173b74]">{result.category}</p>
-
-        <div className="relative mt-7 h-2 rounded-full bg-[linear-gradient(90deg,#4ba4d9_0%,#45ad67_30%,#e8b441_64%,#df645a_100%)]">
-          <span
-            aria-hidden="true"
-            className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
-            style={{ left: `${Math.min(94, Math.max(6, ((result.value - 14) / 26) * 100))}%`, backgroundColor: categoryColor }}
-          />
-        </div>
+      <div
+        className="mt-6 flex h-40 flex-col items-center justify-center gap-2 rounded-2xl p-8 text-center"
+        style={{ backgroundImage: 'linear-gradient(90deg, #F6F7F9 0%, rgba(57, 109, 172, 0.25) 100%)' }}
+      >
+        <strong className="block bg-gradient-to-r from-[#0f172b] to-[#233b77] bg-clip-text text-[40px] font-medium leading-[1.2] text-transparent">{result.value.toFixed(1)}</strong>
+        <p className="text-base font-normal leading-6 text-black">Tu IMC está en la categoría de {result.category.toLowerCase()}.</p>
       </div>
 
       <div className="mt-7">
-        <h3 className="text-lg font-medium">Qué significa tu resultado</h3>
-        <p className="mt-3 text-sm leading-6 text-[#526078]">{result.message}</p>
+        <h3 className="text-2xl font-normal leading-[1.5] text-[#233b77]">Qué significa tu resultado</h3>
+        <p className="mt-3 text-base font-normal leading-6 text-black">{result.message}</p>
       </div>
 
       <div className="mt-6">
-        <h3 className="text-lg font-medium">Rango correspondiente</h3>
-        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-md bg-white p-4 text-sm">
-          <span className="rounded-full px-3 py-1.5 font-medium text-white" style={{ backgroundColor: categoryColor }}>{result.category}</span>
-          <span className="text-[#526078]">{result.range}</span>
+        <h3 className="text-2xl font-normal leading-[1.5] text-[#233b77]">Rango correspondiente</h3>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-base leading-6">
+          <span className="rounded-[4px] px-2 py-0.5 font-normal text-white opacity-90" style={{ backgroundColor: range.color }}>
+            {result.category}
+          </span>
+          <span className="text-black">{range.range}</span>
         </div>
       </div>
 
@@ -345,11 +340,11 @@ function HealthAdvice() {
       <h2 className="text-3xl font-medium text-[#111b2d] sm:text-4xl">Consejos para llevar un peso más saludable</h2>
       <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {healthTips.map((tip) => (
-          <article key={tip.title} className="flex gap-4 sm:block">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#2b6fa9] sm:mb-5">
+          <article key={tip.title} className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#2b6fa9]">
               <TipIcon kind={tip.icon} />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-lg font-medium leading-6 text-[#173b74]">{tip.title}</h3>
               <p className="mt-3 text-sm leading-6 text-[#42526d]">{tip.body}</p>
             </div>
