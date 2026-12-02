@@ -49,7 +49,15 @@ function FooterColumn({ title, links, widthClass }: { title: string; links: stri
     <div className={`min-[1360px]:shrink-0 ${widthClass}`}>
       <h2 className="font-[700] text-[14px] leading-[21px] tracking-[0]">{title}</h2>
       <nav className="mt-3 space-y-3">
-        {links.map((link) => <a key={link} href="#" className="block min-[1360px]:whitespace-nowrap hover:underline">{link}</a>)}
+        {links.map((link) =>         <a
+          key={link}
+          href={title === 'Eventos'
+            ? link === 'Eventos Anteriores' ? '/eventos#eventos-anteriores' : '/eventos#upcoming-events'
+            : '#'}
+          className="block min-[1360px]:whitespace-nowrap hover:underline"
+        >
+          {link}
+        </a>)}
       </nav>
     </div>
   )

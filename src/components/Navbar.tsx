@@ -41,9 +41,10 @@ const dropdowns: Record<string, DropdownGroup[]> = {
     {
       title: 'Recursos',
       items: [
+        { label: 'Eventos', href: '/eventos' },
         { label: 'Cursos', href: '#resources' },
         { label: 'Artículos Descargables', href: '#resources' },
-        { label: 'Simposios', href: '#upcoming-events' },
+        { label: 'Simposios', href: '/eventos' },
       ],
     },
     {
