@@ -32,6 +32,7 @@ const dropdowns: Record<string, DropdownGroup[]> = {
   Pacientes: [{
     title: 'Pacientes',
     items: [
+      { label: 'Para el paciente', href: '/para-el-paciente' },
       { label: 'Equipo Médico', href: '/#speakers' },
       { label: 'Calcula tu IMC', href: '/imc' },
     ],

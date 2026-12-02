@@ -8,6 +8,7 @@ import Services from './modules/services/Services'
 import Imc from './modules/imc/Imc'
 import Contact from './components/Contact'
 import Ecmo from './modules/ecmo/Ecmo'
+import Patient from './modules/patient/Patient'
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
       { path: 'imc', element: <Imc /> },
       { path: 'contactanos', element: <Contact /> },
       { path: 'ecmo', element: <Ecmo /> },
+      { path: 'para-el-paciente', element: <Patient /> },
     ],
   },
 ])
