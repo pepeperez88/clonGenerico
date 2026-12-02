@@ -7,6 +7,7 @@ import Home from './modules/home/Home'
 import Services from './modules/services/Services'
 import Imc from './modules/imc/Imc'
 import Contact from './components/Contact'
+import Ecmo from './modules/ecmo/Ecmo'
 
 const router = createBrowserRouter([
   {
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
       { path: 'servicios', element: <Services /> },
       { path: 'imc', element: <Imc /> },
       { path: 'contactanos', element: <Contact /> },
+      { path: 'ecmo', element: <Ecmo /> },
     ],
   },
 ])

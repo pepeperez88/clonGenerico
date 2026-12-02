@@ -48,7 +48,7 @@ const dropdowns: Record<string, DropdownGroup[]> = {
     {
       title: 'Educación',
       items: [
-        { label: 'ECMO', href: '#resources' },
+        { label: 'ECMO', href: '/ecmo' },
       ],
     },
   ],
