@@ -48,7 +48,7 @@ export default function Resources() {
                 </div>
                 <h3 className="mt-4 text-lg font-medium leading-snug text-[#0F172B]">{resource.title}</h3>
                 <p className="mt-3 text-xs leading-relaxed text-[#0F172B]/75">{resource.description}</p>
-                <a href="#contact" className="mt-5 inline-flex items-center text-xs font-medium text-[#0F172B]">Descargar artículo <span className="ml-3 text-lg leading-none" aria-hidden="true">›</span></a>
+                <a href="/contactanos" className="mt-5 inline-flex items-center text-xs font-medium text-[#0F172B]">Descargar artículo <span className="ml-3 text-lg leading-none" aria-hidden="true">›</span></a>
               </div>
             </article>
           ))}

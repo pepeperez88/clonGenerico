@@ -32,7 +32,7 @@ export default function UpcomingEvents() {
               <div className="flex min-w-0 flex-1 flex-col justify-center p-4 md:p-5">
                 <h3 className="text-base font-medium leading-snug text-[#080808] md:text-lg">{event.title}</h3>
                 <p className="mt-3 text-[11px] leading-relaxed text-[#080808] md:text-xs">{event.description}</p>
-                <a href="#contact" className="mt-5 inline-flex items-center text-[11px] font-medium text-[#080808] md:text-xs">
+                <a href="/contactanos" className="mt-5 inline-flex items-center text-[11px] font-medium text-[#080808] md:text-xs">
                   Ver evento <span className="ml-2 text-lg leading-none" aria-hidden="true">›</span>
                 </a>
               </div>

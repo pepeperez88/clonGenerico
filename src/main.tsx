@@ -6,6 +6,7 @@ import RootLayout from './modules/layout/RootLayout'
 import Home from './modules/home/Home'
 import Services from './modules/services/Services'
 import Imc from './modules/imc/Imc'
+import Contact from './components/Contact'
 
 const router = createBrowserRouter([
   {
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'servicios', element: <Services /> },
       { path: 'imc', element: <Imc /> },
+      { path: 'contactanos', element: <Contact /> },
     ],
   },
 ])

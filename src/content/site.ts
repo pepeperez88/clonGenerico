@@ -29,7 +29,7 @@ export type FAQItem = { q: string; a: string }
 export type Contact = { email?: string; phone?: string; addressLines?: string[]; mapEmbedUrl?: string }
 
 export const site = {
-  brand: 'Brand',
+  brand: 'SCC',
   nav: [
     { label: 'Servicios', href: '/servicios' },
     { label: 'Nosotros', href: '#about' },
@@ -123,7 +123,7 @@ export const site = {
     links: [
       { label: 'Términos', href: '#' },
       { label: 'Privacidad', href: '#' },
-      { label: 'Contacto', href: '#contact' },
+      { label: 'Contacto', href: '/contactanos' },
     ],
   },
 }

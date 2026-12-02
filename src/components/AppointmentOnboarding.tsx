@@ -14,7 +14,7 @@ export default function AppointmentOnboarding() {
             Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br />
             Suspendisse varius enim in eros elementum tristique.
           </p>
-          <a href="#contact" className="mt-7 inline-flex h-9 items-center rounded-md bg-[#254582] px-3 text-xs font-medium text-white shadow-sm">
+          <a href="/contactanos" className="mt-7 inline-flex h-9 items-center rounded-md bg-[#254582] px-3 text-xs font-medium text-white shadow-sm">
             Contacto
           </a>
         </div>

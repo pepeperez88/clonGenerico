@@ -77,7 +77,7 @@ export default function FAQ() {
         </h3>
         <p className="mt-4 text-sm text-black">Estamos aquí para ayudarte.</p>
         <a
-          href="#contact"
+          href="/contactanos"
           className="mt-5 inline-flex items-center rounded-md bg-[#183a80] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#102e6d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#183a80] focus-visible:ring-offset-2"
         >
           Contacto

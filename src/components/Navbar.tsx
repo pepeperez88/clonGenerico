@@ -173,14 +173,14 @@ export default function Navbar() {
         </nav>
 
         <a
-          href="/#contact"
+          href="/contactanos"
           className={`hidden items-center gap-2 justify-self-end rounded-full border px-4 py-2 text-xs transition-all duration-200 hover:-translate-y-0.5 md:inline-flex lg:px-5 lg:text-sm ${show ? 'border-white/30 bg-white/10 text-white hover:bg-white/20' : 'border-[#233B77]/20 bg-[#233B77] text-white hover:bg-[#162b60]'}`}
         >
           Contacto
         </a>
 
         <div className="flex items-center justify-self-end gap-2 md:hidden">
-          <a href="/#contact" className="inline-flex h-10 items-center rounded-md bg-[#173b74] px-4 text-sm font-medium text-white">
+          <a href="/contactanos" className="inline-flex h-10 items-center rounded-md bg-[#173b74] px-4 text-sm font-medium text-white">
             Contacto
           </a>
           <button
