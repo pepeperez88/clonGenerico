@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const events = [
   {
@@ -70,6 +70,92 @@ const pastEvents = [
   },
 ]
 
+type FilterDropdownProps = {
+  label: string
+  value: string
+  options: { label: string; value: string }[]
+  onChange: (value: string) => void
+}
+
+function FilterDropdown({ label, value, options, onChange }: FilterDropdownProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
+  }, [isOpen])
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          setIsOpen(false)
+          buttonRef.current?.focus()
+        }
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={`event-filter-${label}`}
+        onClick={() => setIsOpen((open) => !open)}
+        className="inline-flex min-h-9 items-center gap-1 font-medium text-[#17243b] transition-colors hover:text-[#3C70B2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3C70B2]"
+      >
+        {label}
+        <svg aria-hidden="true" viewBox="0 0 16 16" className={`h-3 w-3 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
+          <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {isOpen && (
+        <div
+          id={`event-filter-${label}`}
+          role="group"
+          aria-label={`Opciones de ${label}`}
+          className="absolute right-0 top-full z-30 mt-1 w-44 rounded-2xl border border-black/[0.04] bg-white p-2 shadow-[0_12px_32px_rgba(15,23,43,0.16)] sm:left-0 sm:right-auto"
+        >
+          <p className="px-3 pb-1 pt-2 text-sm font-semibold text-[#233B77]">{label}</p>
+          {options.map((option) => (
+            <button
+              key={option.label}
+              type="button"
+              aria-pressed={value === option.value}
+              onClick={() => {
+                onChange(option.value)
+                setIsOpen(false)
+                buttonRef.current?.focus()
+              }}
+              className="flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-sm text-[#16324f] transition-colors hover:bg-[#edf4ff] focus-visible:bg-[#edf4ff] focus-visible:outline-none"
+            >
+              {option.label}
+              {value === option.value && (
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-[#3C70B2]">
+                  <path d="m3.5 8 3 3 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function Events() {
   const [month, setMonth] = useState('')
   const [year, setYear] = useState('')
@@ -134,29 +220,20 @@ export default function Events() {
             </h2>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#17243b]" aria-label="Filtrar eventos">
               <span>Filtrar por:</span>
-              <label className="relative inline-flex items-center gap-1 py-2 font-medium focus-within:outline focus-within:outline-2 focus-within:outline-[#3C70B2]">
-                Mes <span aria-hidden="true">⌄</span>
-                <select aria-label="Filtrar por mes" value={month} onChange={(event) => setMonth(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
-                  <option value="">Todos los meses</option>
-                  <option value="Junio">Junio</option>
-                  <option value="Julio">Julio</option>
-                </select>
-              </label>
-              <label className="relative inline-flex items-center gap-1 py-2 font-medium focus-within:outline focus-within:outline-2 focus-within:outline-[#3C70B2]">
-                Año <span aria-hidden="true">⌄</span>
-                <select aria-label="Filtrar por año" value={year} onChange={(event) => setYear(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
-                  <option value="">Todos los años</option>
-                  <option value="2025">2025</option>
-                </select>
-              </label>
-              <label className="relative inline-flex items-center gap-1 py-2 font-medium focus-within:outline focus-within:outline-2 focus-within:outline-[#3C70B2]">
-                Modalidad <span aria-hidden="true">⌄</span>
-                <select aria-label="Filtrar por modalidad" value={modality} onChange={(event) => setModality(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
-                  <option value="">Todas las modalidades</option>
-                  <option value="Online">Online</option>
-                  <option value="Presencial">Presencial</option>
-                </select>
-              </label>
+              <FilterDropdown label="Mes" value={month} onChange={setMonth} options={[
+                { label: 'Todos los meses', value: '' },
+                { label: 'Junio', value: 'Junio' },
+                { label: 'Julio', value: 'Julio' },
+              ]} />
+              <FilterDropdown label="Año" value={year} onChange={setYear} options={[
+                { label: 'Todos los años', value: '' },
+                { label: '2025', value: '2025' },
+              ]} />
+              <FilterDropdown label="Modalidad" value={modality} onChange={setModality} options={[
+                { label: 'Todas las modalidades', value: '' },
+                { label: 'Online', value: 'Online' },
+                { label: 'Presencial', value: 'Presencial' },
+              ]} />
               {selectedFilters.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 border-l border-[#aeb9ca] pl-3">
                   {selectedFilters.map((filter) => (
