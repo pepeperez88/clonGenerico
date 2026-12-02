@@ -1,3 +1,4 @@
+import React from 'react'
 import SpecialtySection from './SpecialtySection'
 
 const thoracicColumns = [
@@ -119,7 +120,6 @@ export default function SecondServices() {
       <SpecialtySection
         title="Cirugía Torácica"
         subtitle="Evaluación por especialistas en cirugía del tórax"
-        accent="e"
         variant="thoracic"
         taglines={['Tagline', 'Tagline', 'Tagline']}
         columns={thoracicColumns}
@@ -128,7 +128,6 @@ export default function SecondServices() {
       <SpecialtySection
         title="Cirugía Vascular Periférica"
         subtitle="Evaluación por especialistas en cirugía vascular"
-        accent="e"
         variant="vascular"
         taglines={['Tagline', 'Tagline', 'Tagline']}
         columns={vascularColumns}
@@ -137,7 +136,6 @@ export default function SecondServices() {
       <SpecialtySection
         title="Cirugía Cardíaca"
         subtitle="Evaluación por especialistas en cirugía cardiovascular"
-        accent="e"
         variant="cardiac"
         taglines={['Tagline', 'Tagline', 'Tagline']}
         columns={cardiacColumns}
@@ -146,7 +144,6 @@ export default function SecondServices() {
       <SpecialtySection
         title="Otros Servicios Especializados"
         subtitle="Procedimiento sobre la arteria aorta y sus ramas"
-        accent="e"
         variant="specialized"
         taglines={['Tagline', 'Tagline', 'Tagline']}
         columns={specializedColumns}

@@ -1,3 +1,5 @@
+import React from 'react'
+
 type SpecialtyColumn = {
   number: string
   heading: string
@@ -7,7 +9,6 @@ type SpecialtyColumn = {
 type SpecialtySectionProps = {
   title: string
   subtitle: string
-  accent: string
   variant: 'thoracic' | 'vascular' | 'cardiac' | 'specialized'
   taglines?: string[]
   columns: SpecialtyColumn[]
@@ -16,7 +17,6 @@ type SpecialtySectionProps = {
 export default function SpecialtySection({
   title,
   subtitle,
-  accent,
   variant,
   taglines = ['Tagline', 'Tagline', 'Tagline'],
   columns,
@@ -27,56 +27,37 @@ export default function SpecialtySection({
   const isParagraphList = isVascular || isCardiac || isSpecialized
 
   return (
-    <section className="mx-auto mt-8 w-full max-w-[1312px] px-4">
+    <section className="mx-auto mt-8 w-full max-w-[1312px] px-4 sm:px-6 lg:px-8">
       <div
-        className="relative mx-auto overflow-hidden"
+        className="relative mx-auto flex min-h-[260px] items-center overflow-hidden rounded-[24px] px-6 py-7 sm:min-h-[300px] sm:px-8 md:min-h-[400px] md:rounded-[48px] md:px-12 md:py-10"
         style={{
           width: '100%',
-          height: 400,
-          borderRadius: 48,
-          paddingTop: 40,
-          paddingRight: 48,
-          paddingBottom: 40,
-          paddingLeft: 48,
-          gap: 10,
           background: 'linear-gradient(90deg, #D4E3FF 0%, #D8E7FF 38%, #D4E3FF 100%)',
           backgroundImage: 'linear-gradient(90deg, #D4E3FF 0%, #D8E7FF 38%, #D4E3FF 100%), linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 100%)',
           backgroundBlendMode: 'normal, screen',
           boxShadow: 'inset 0 0 0 1px rgba(35, 59, 119, 0.1)',
         }}
       >
-        <div className="relative z-10 flex h-full flex-col justify-start">
-          <h3
-            className="font-semibold"
-            style={{
-              margin: 0,
-              color: '#233B77',
-              fontSize: 'clamp(2rem, 2vw, 3.1rem)',
-              lineHeight: 1.1,
-              maxWidth: 420,
-            }}
-          >
+        <div className="relative z-10 flex w-[55%] flex-col justify-center md:w-[52%]">
+          <h3 className="max-w-[420px] text-[26px] font-semibold leading-[1.1] text-[#233B77] md:text-[clamp(2rem,2vw,3.1rem)]">
             {title}
           </h3>
 
-          <div className="mt-5">
+          <div className="mt-4 md:mt-5">
             <a
               href="#"
-              className="inline-flex items-center text-sm"
-              style={{ color: '#233B77' }}
+              className="inline-flex items-center text-xs text-[#233B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3159af] md:text-sm"
             >
               Solicita una consulta
-              <img src="/assets/icons/chevron-right.svg" alt="chevron" className="ml-2 h-4 w-4" />
+              <img src="/assets/icons/chevron-right.svg" alt="" aria-hidden="true" className="ml-2 h-4 w-4" />
             </a>
           </div>
         </div>
 
         <div
-          className="absolute inset-y-0 right-0 flex items-center justify-center"
+          className="absolute inset-y-0 right-0 flex w-[44%] items-center justify-center opacity-40 md:w-[48%] md:opacity-[0.68]"
           style={{
-            width: '48%',
             height: '100%',
-            opacity: 0.68,
           }}
         >
           <img
@@ -101,7 +82,6 @@ export default function SpecialtySection({
             }}
           />
         </div>
-
       </div>
 
       <div className="mt-8">
@@ -109,14 +89,7 @@ export default function SpecialtySection({
           {taglines.map((tagline, index) => (
             <div
               key={`${tagline}-${index}`}
-              className="rounded-[21px] px-2"
-              style={{
-                height: 23,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#ECECEC',
-              }}
+              className="flex h-[23px] items-center justify-center rounded-[21px] bg-[#ECECEC] px-2"
             >
               <span
                 style={{
@@ -128,6 +101,7 @@ export default function SpecialtySection({
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                 }}
+                className="text-xs md:text-sm"
               >
                 {tagline}
               </span>
@@ -136,21 +110,14 @@ export default function SpecialtySection({
         </div>
 
         <h2
-          style={{
-            fontWeight: 500,
-            fontSize: 32,
-            lineHeight: '130%',
-            color: '#0F172B',
-            marginBottom: 24,
-            maxWidth: 470,
-          }}
+          className="mb-6 max-w-[470px] text-2xl font-medium leading-[1.3] text-[#0F172B] md:text-[32px]"
         >
           {subtitle}
         </h2>
 
-        <div className="flex flex-wrap -mx-4" style={{ rowGap: 40 }}>
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {columns.map((col) => (
-            <div key={col.number} className="px-4 w-full sm:w-1/2 lg:w-1/4">
+            <div key={col.number} className="min-w-0">
               <div style={{ marginBottom: 12 }}>
                 <div
                   style={{
@@ -166,31 +133,19 @@ export default function SpecialtySection({
               </div>
 
               <h4
-                style={{
-                  fontWeight: 500,
-                  fontSize: 18,
-                  lineHeight: '150%',
-                  color: '#0F172B',
-                  marginBottom: 8,
-                }}
+                className="mb-2 text-base font-medium leading-[150%] text-[#0F172B] md:text-lg"
               >
                 {col.heading}
               </h4>
 
               {isParagraphList ? (
-                <div style={{ margin: 0, color: '#000000', fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif', fontWeight: 400, fontSize: 16, lineHeight: '150%', letterSpacing: '0%' }}>
+                <div className="text-sm leading-6 text-black md:text-base">
                   {col.items.map((item, index) => (
                     <p
                       key={`${col.number}-${index}`}
                       style={{
                         margin: 0,
                         marginBottom: index === col.items.length - 1 ? 0 : 6,
-                        fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif',
-                        fontWeight: 400,
-                        fontSize: 16,
-                        lineHeight: '150%',
-                        letterSpacing: '0%',
-                        color: '#000000',
                       }}
                     >
                       {item}
@@ -198,31 +153,12 @@ export default function SpecialtySection({
                   ))}
                 </div>
               ) : (
-                <ul
-                  style={{
-                    margin: 0,
-                    paddingLeft: 18,
-                    color: '#000000',
-                    fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif',
-                    fontWeight: 400,
-                    fontSize: 16,
-                    lineHeight: '150%',
-                    letterSpacing: '0%',
-                    listStyleType: 'disc',
-                    listStylePosition: 'outside',
-                  }}
-                >
+                <ul className="list-outside list-disc pl-[18px] text-sm leading-6 text-black md:text-base">
                   {col.items.map((item, index) => (
                     <li
                       key={`${col.number}-${index}`}
                       style={{
                         marginBottom: index === col.items.length - 1 ? 0 : 6,
-                        color: '#000000',
-                        fontFamily: 'SF Pro Display, ui-sans-serif, system-ui, sans-serif',
-                        fontWeight: 400,
-                        fontSize: 16,
-                        lineHeight: '150%',
-                        letterSpacing: '0%',
                       }}
                     >
                       {item}

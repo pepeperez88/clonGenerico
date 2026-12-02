@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { site } from '../content/site'
 
 export default function FAQ() {
@@ -24,17 +24,17 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="mx-auto w-full max-w-4xl px-4 py-20 text-center sm:py-24"
+      className="mx-auto w-full max-w-4xl px-4 py-12 text-center sm:py-16 md:py-20 md:px-6"
     >
-      <h2 className="text-3xl font-medium tracking-tight text-black md:text-4xl">
+      <h2 className="text-2xl font-medium tracking-tight text-black sm:text-3xl md:text-4xl">
         {faqSection.heading}
       </h2>
-      <p className="mx-auto mt-5 max-w-2xl text-sm leading-6 text-black md:text-base">
+      <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-black md:mt-5 md:text-base">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse
         varius enim in eros elementum tristique.{' '}
       </p>
 
-      <div className="mx-auto mt-14 max-w-3xl space-y-4 text-left">
+      <div className="mx-auto mt-8 max-w-3xl space-y-3 text-left sm:mt-10 sm:space-y-4 md:mt-14">
         {faqSection.items.map((qa, index) => {
           const isOpen = openItems.has(index)
 
@@ -71,14 +71,14 @@ export default function FAQ() {
         })}
       </div>
 
-      <div className="mt-14">
-        <h3 className="text-xl font-medium text-black md:text-2xl">
+      <div className="mt-10 sm:mt-12 md:mt-14">
+        <h3 className="text-lg font-medium text-black sm:text-xl md:text-2xl">
           ¿Todavía tienes preguntas?
         </h3>
-        <p className="mt-4 text-sm text-black">Estamos aquí para ayudarte.</p>
+        <p className="mt-3 text-sm text-black md:mt-4">Estamos aquí para ayudarte.</p>
         <a
           href="/contactanos"
-          className="mt-5 inline-flex items-center rounded-md bg-[#183a80] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#102e6d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#183a80] focus-visible:ring-offset-2"
+          className="mt-4 inline-flex min-h-10 items-center rounded-md bg-[#183a80] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#102e6d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#183a80] focus-visible:ring-offset-2 md:mt-5"
         >
           Contacto
         </a>
