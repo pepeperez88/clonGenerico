@@ -1,3 +1,5 @@
+import React from 'react'
+
 export default function AppointmentOnboarding() {
   return (
     <section id="appointment-onboarding" className="px-4 pb-16 pt-4 md:px-8 md:pb-20 md:pt-8">

@@ -61,7 +61,7 @@ export const site = {
     heading: 'Soluciones Quirúrgicas',
     body: 'Brindamos soluciones quirúrgicas de alta precisión para una amplia gama de patologías\ncardiovasculares, enfocándonos en resultados óptimos y atención integral.',
     items: [
-      { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios' },
+      { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios/cirugia-toracica' },
       { title: 'Cirugía Vascular Periférica', icon: '/assets/icons/vascular-icon.svg', href: '/servicios' },
       { title: 'Cirugía Cardíaca', icon: '/assets/icons/corazon-icon.svg', href: '/servicios' },
     ] as ServiceCard[],

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { site } from '../content/site'
 import { useTopBackground } from '../context/TopBackgroundContext'
@@ -18,7 +18,7 @@ const dropdowns: Record<string, DropdownGroup[]> = {
     title: 'Servicios',
     items: [
       { label: 'Cirugía cardíaca', href: '/servicios' },
-      { label: 'Cirugía torácica', href: '/servicios' },
+      { label: 'Cirugía torácica', href: '/servicios/cirugia-toracica' },
       { label: 'Cirugía vascular', href: '/servicios' },
     ],
   }],

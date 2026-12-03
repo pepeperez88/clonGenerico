@@ -1,3 +1,4 @@
+import React from 'react'
 import heartImage from '../assets/corazoa.jpg'
 import pancreasImage from '../assets/panascorazao.jpg'
 import middleHeartImage from '../assets/mediocorazao.jpg'

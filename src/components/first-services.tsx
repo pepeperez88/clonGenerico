@@ -4,7 +4,7 @@ import Testimonials from './Testimonials'
 
 export default function FirstServices() {
   const services = [
-    { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg' },
+    { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios/cirugia-toracica' },
     { title: 'Cirugía Vascular Periférica', icon: '/assets/icons/vascular-icon.svg' },
     { title: 'Cirugía Cardíaca', icon: '/assets/icons/corazon-icon.svg' },
     { title: 'Otros Servicios Especializados', icon: '/assets/icons/escudo-icon.svg' },
@@ -74,7 +74,7 @@ export default function FirstServices() {
                 </div>
                 <div className="mt-3">
                   <a
-                    href="#"
+                    href={s.href ?? '#'}
                     className="inline-flex items-center text-xs text-[#233B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3159af] sm:text-base"
                   >
                     <span>Saber más</span>

@@ -5,6 +5,7 @@ import './index.css'
 import RootLayout from './modules/layout/RootLayout'
 import Home from './modules/home/Home'
 import Services from './modules/services/Services'
+import ThoracicSurgery from './modules/services/ThoracicSurgery'
 import Imc from './modules/imc/Imc'
 import Contact from './components/Contact'
 import Ecmo from './modules/ecmo/Ecmo'
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'servicios', element: <Services /> },
+      { path: 'servicios/cirugia-toracica', element: <ThoracicSurgery /> },
       { path: 'imc', element: <Imc /> },
       { path: 'contactanos', element: <Contact /> },
       { path: 'ecmo', element: <Ecmo /> },

@@ -1,3 +1,5 @@
+import React from 'react'
+
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#F1EDEC] px-6 py-12 text-[14px] font-normal leading-[150%] tracking-[0] text-[#0F172B] md:px-16 md:py-20">
@@ -49,15 +51,19 @@ function FooterColumn({ title, links, widthClass }: { title: string; links: stri
     <div className={`min-[1360px]:shrink-0 ${widthClass}`}>
       <h2 className="font-[700] text-[14px] leading-[21px] tracking-[0]">{title}</h2>
       <nav className="mt-3 space-y-3">
-        {links.map((link) =>         <a
-          key={link}
-          href={title === 'Eventos'
+        {links.map((link) => {
+          const href = title === 'Eventos'
             ? link === 'Eventos Anteriores' ? '/eventos#eventos-anteriores' : '/eventos#upcoming-events'
-            : '#'}
-          className="block min-[1360px]:whitespace-nowrap hover:underline"
-        >
-          {link}
-        </a>)}
+            : title === 'Servicios' && link === 'Cirugía Torácica'
+              ? '/servicios/cirugia-toracica'
+              : '#'
+
+          return (
+            <a key={link} href={href} className="block min-[1360px]:whitespace-nowrap hover:underline">
+              {link}
+            </a>
+          )
+        })}
       </nav>
     </div>
   )
