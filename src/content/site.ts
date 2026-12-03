@@ -76,8 +76,8 @@ export const site = {
     ] as ScheduleItem[],
   },
   speakers: {
-    heading: 'Nuestro Equipo Médico',
-    subheading: 'Comprometidos con la excelencia quirúrgica, la formación continua y la atención integral del paciente cardiovascular.',
+    heading: 'Nuestro Equipo',
+    subheading: 'Profesionales con trayectoria, vocación y una visión colaborativa que garantiza atención integral en cirugía torácica, cardíaca y vascular periférica.',
     items: [
       { name: 'Dr. Orlando Moreno', role: 'Cirugía Cardiotorácica', photo: omPhoto },
       { name: 'Dr. Chadi Nasser', role: 'Cirugía Cardiovascular', photo: cnPhoto },

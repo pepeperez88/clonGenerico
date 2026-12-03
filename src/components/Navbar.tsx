@@ -25,7 +25,7 @@ const dropdowns: Record<string, DropdownGroup[]> = {
   Nosotros: [{
     title: 'Nosotros',
     items: [
-      { label: 'Equipo Médico', href: '#speakers' },
+      { label: 'Equipo Médico', href: '/nosotros/equipo-medico' },
       { label: 'Testimonios', href: '#testimonials' },
     ],
   }],
@@ -33,7 +33,7 @@ const dropdowns: Record<string, DropdownGroup[]> = {
     title: 'Pacientes',
     items: [
       { label: 'Para el paciente', href: '/para-el-paciente' },
-      { label: 'Equipo Médico', href: '/#speakers' },
+      { label: 'Equipo Médico', href: '/nosotros/equipo-medico' },
       { label: 'Calcula tu IMC', href: '/imc' },
     ],
   }],

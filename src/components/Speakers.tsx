@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { site } from '../content/site'
 
 export default function Speakers() {
@@ -19,8 +19,16 @@ export default function Speakers() {
   return (
     <section id="speakers" className="w-full bg-white px-4 py-16 text-[#0F172B] md:px-16 md:py-20">
       <div className="mx-auto max-w-[1440px]">
-        <h2 className="text-3xl font-semibold tracking-tight text-[#233B77] md:text-4xl">{sp.heading}</h2>
-        {sp.subheading && <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#0F172B] md:text-base">{sp.subheading}</p>}
+        <div className="text-center">
+          <h2 className="mx-auto w-fit bg-gradient-to-r from-[#0F172B] to-[#2676C9] bg-clip-text text-4xl font-semibold tracking-tight text-transparent md:text-[40px]">
+            {sp.heading}
+          </h2>
+          {sp.subheading && (
+            <p className="mx-auto mt-4 max-w-[650px] text-sm leading-relaxed text-[#0F172B]">
+              {sp.subheading}
+            </p>
+          )}
+        </div>
 
         <div className="mt-12 grid grid-cols-1 gap-9 px-4 sm:grid-cols-2 lg:grid-cols-3 lg:px-0">
           {visibleItems.map(({ speaker, index }) => (
