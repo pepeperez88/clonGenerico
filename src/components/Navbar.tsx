@@ -26,7 +26,7 @@ const dropdowns: Record<string, DropdownGroup[]> = {
     title: 'Nosotros',
     items: [
       { label: 'Equipo Médico', href: '/nosotros/equipo-medico' },
-      { label: 'Testimonios', href: '#testimonials' },
+      { label: 'Testimonios', href: '/nosotros/testimonios' },
     ],
   }],
   Pacientes: [{
