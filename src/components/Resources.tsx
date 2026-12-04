@@ -3,13 +3,13 @@ import heartImage from '../assets/corazoa.jpg'
 import pancreasImage from '../assets/panascorazao.jpg'
 import middleHeartImage from '../assets/mediocorazao.jpg'
 
-type Resource = {
+export type Resource = {
   image: string
   title: string
   description: string
 }
 
-const resources: Resource[] = [
+export const resources: Resource[] = [
   {
     image: heartImage,
     title: 'Endocarditis valvular aórtica ¿Cuándo operar?',

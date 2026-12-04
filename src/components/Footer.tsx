@@ -54,6 +54,8 @@ function FooterColumn({ title, links, widthClass }: { title: string; links: stri
         {links.map((link) => {
           const href = title === 'Eventos'
             ? link === 'Eventos Anteriores' ? '/eventos#eventos-anteriores' : '/eventos#upcoming-events'
+            : title === 'Recursos' && link === 'Cursos'
+              ? '/educacion-recursos/cursos'
             : title === 'Servicios' && link === 'Cirugía Torácica'
               ? '/servicios/cirugia-toracica'
               : '#'
