@@ -1,13 +1,14 @@
+import React from 'react'
 import Hero from '../../components/Hero'
 import About from '../../components/About'
 import Schedule from '../../components/Schedule'
-import Speakers from '../../components/Speakers'
-import Sponsors from '../../components/Sponsors'
-import Features from '../../components/Features'
-import Gallery from '../../components/Gallery'
+import FeaturedSurgeon from '../../components/FeaturedSurgeon'
+import Testimonials from '../../components/Testimonials'
 import FAQ from '../../components/FAQ'
-import Contact from '../../components/Contact'
-import CTA from '../../components/CTA'
+import MedicalCenter from '../../components/MedicalCenter'
+import Resources from '../../components/Resources'
+import UpcomingEvents from '../../components/UpcomingEvents'
+import AppointmentOnboarding from '../../components/AppointmentOnboarding'
 
 export default function Home() {
   return (
@@ -15,13 +16,13 @@ export default function Home() {
       <Hero />
   <About />
   <Schedule />
-  <Speakers />
-  <Sponsors />
-      <Features />
-      <Gallery />
-  <FAQ />
-  <Contact />
-  <CTA />
+  <FeaturedSurgeon />
+  <Testimonials />
+      <FAQ />
+      <MedicalCenter />
+      <Resources />
+        <UpcomingEvents />
+      <AppointmentOnboarding />
     </>
   )
 }

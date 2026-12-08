@@ -3,9 +3,102 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light dark;
+  /* Global font stack variable. To use SF Pro Display webfonts, add @font-face declarations below
+     and place the font files under `public/fonts/` (or host them remotely). */
+  --font-sf: 'SF Pro Display', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  background-color: #ffffff;
 }
 
 body {
-  @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  font-family: var(--font-sf);
+  @apply bg-white text-gray-900;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.03);
+  }
+  20% {
+    transform: scale(1);
+  }
+  34% {
+    transform: scale(1.05);
+  }
+  45% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat {
+    animation: none;
+  }
+}
+
+/* Example @font-face (commented). If you have the SF Pro Display files, place them in public/fonts
+   and uncomment/edit the lines below to load them locally. */
+/*
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SFProDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SFProDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* Service numbers and list marker styles used by second-services */
+.services-num {
+  font-family: var(--font-sf);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 150%;
+  color: var(--Text-primary, #000000);
+  margin-bottom: 8px;
+}
+
+.services-list {
+  padding-left: 22px;
+  margin-top: 0;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+.services-list li {
+  display: list-item;
+  font-family: var(--font-sf);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--Text-primary, #000000);
+  margin-bottom: 6px;
+}
+.services-list li::marker {
+  color: var(--Text-primary, #000000);
+  font-size: 1rem;
+  opacity: 1;
 }

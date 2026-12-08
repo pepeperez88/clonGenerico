@@ -1,3 +1,8 @@
+import cnPhoto from '../assets/CN.jpg'
+import omPhoto from '../assets/OM.png'
+import sbPhoto from '../assets/SB.jpg'
+import { sitePath } from '../utils/sitePath'
+
 export type NavItem = { label: string; href: string }
 export type CTA = { label: string; href: string }
 export type Hero = {
@@ -11,28 +16,33 @@ export type Feature = { title: string; description?: string; image?: { src: stri
 export type GalleryItem = { src: string; alt?: string }
 export type About = { heading: string; body: string }
 export type ScheduleItem = { time: string; title: string; description?: string }
+export type ServiceCard = { title: string; icon: string; href: string }
+export type ServicesSection = {
+  pill: string
+  heading: string
+  body: string
+  items: ServiceCard[]
+  cta: CTA
+}
 export type Speaker = { name: string; role?: string; photo?: string; bio?: string; socials?: { label: string; href: string }[] }
 export type Sponsor = { name: string; logo?: string; href?: string; tier?: 'gold' | 'silver' | 'bronze' }
 export type FAQItem = { q: string; a: string }
 export type Contact = { email?: string; phone?: string; addressLines?: string[]; mapEmbedUrl?: string }
 
 export const site = {
-  brand: 'Brand',
+  brand: 'SCC',
   nav: [
-  { label: 'Inicio', href: '/' },
-  { label: 'Sobre', href: '#about' },
-  { label: 'Agenda', href: '#schedule' },
-  { label: 'Speakers', href: '#speakers' },
-  { label: 'Sponsors', href: '#sponsors' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contacto', href: '#contact' },
+    { label: 'Servicios', href: '/servicios' },
+    { label: 'Nosotros', href: '#about' },
+    { label: 'Pacientes', href: '#testimonials' },
+    { label: 'Educación y Recursos', href: '#resources' },
   ] as NavItem[],
   hero: {
-    title: 'Replica del sitio del Figma',
-    subtitle: 'Sustituye con textos reales y assets exportados del Figma Make.',
-    primary: { label: 'Ver secciones', href: '#features' },
-    secondary: { label: 'Ver galería', href: '#gallery' },
-    image: { src: '/assets/hero-placeholder.png', alt: 'Hero placeholder' },
+    title: 'Innovación y excelencia en cirugía cardiovascular, al servicio de cada paciente',
+    subtitle: 'Ofrecemos tratamientos quirúrgicos de alta complejidad con una mirada integral, orientada a resultados clínicos sostenibles y al bienestar a largo plazo.',
+    primary: { label: 'Conoce nuestros servicios', href: '#features' },
+    secondary: { label: 'Solicita una consulta', href: '#gallery' },
+    image: { src: sitePath('/assets/hero-placeholder.png'), alt: 'Hero placeholder' },
   } as Hero,
   features: {
     heading: 'Secciones destacadas',
@@ -44,9 +54,20 @@ export const site = {
     ] as Feature[],
   },
   about: {
-    heading: 'Sobre el evento',
-    body: 'Descripción del evento, objetivos y propuesta de valor. Reemplazar por el texto del Figma.'
+    heading: 'Atención cardiovascular con impacto real',
+    body: 'Un equipo preparado para brindar atención en cirugía cardiovascular, torácica, y vascular periférica.'
   } as About,
+  services: {
+    pill: 'Servicios',
+    heading: 'Soluciones Quirúrgicas',
+    body: 'Brindamos soluciones quirúrgicas de alta precisión para una amplia gama de patologías\ncardiovasculares, enfocándonos en resultados óptimos y atención integral.',
+    items: [
+      { title: 'Cirugía Torácica', icon: sitePath('/assets/icons/torax-icon.svg'), href: sitePath('/servicios/cirugia-toracica') },
+      { title: 'Cirugía Vascular Periférica', icon: sitePath('/assets/icons/vascular-icon.svg'), href: sitePath('/servicios') },
+      { title: 'Cirugía Cardíaca', icon: sitePath('/assets/icons/corazon-icon.svg'), href: sitePath('/servicios') },
+    ] as ServiceCard[],
+    cta: { label: 'Ver Todos Los Servicios', href: sitePath('/servicios') },
+  } as ServicesSection,
   schedule: {
     heading: 'Agenda',
     items: [
@@ -56,11 +77,12 @@ export const site = {
     ] as ScheduleItem[],
   },
   speakers: {
-    heading: 'Speakers',
+    heading: 'Nuestro Equipo',
+    subheading: 'Profesionales con trayectoria, vocación y una visión colaborativa que garantiza atención integral en cirugía torácica, cardíaca y vascular periférica.',
     items: [
-      { name: 'Nombre Ponente 1', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s1.png' },
-      { name: 'Nombre Ponente 2', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s2.png' },
-      { name: 'Nombre Ponente 3', role: 'Rol / Empresa', bio: 'Bio breve.', photo: '/assets/speakers/s3.png' },
+      { name: 'Dr. Orlando Moreno', role: 'Cirugía Cardiotorácica', photo: omPhoto },
+      { name: 'Dr. Chadi Nasser', role: 'Cirugía Cardiovascular', photo: cnPhoto },
+      { name: 'Dr. Salvatore Bibbo', role: 'Cirugía Cardiovascular', photo: sbPhoto },
     ] as Speaker[],
   },
   sponsors: {
@@ -74,13 +96,15 @@ export const site = {
   gallery: {
     heading: 'Galería',
     subheading: 'Sustituye por imágenes exportadas del Figma.',
-    items: Array.from({ length: 6 }).map((_, i) => ({ src: `/assets/gallery/placeholder-${i + 1}.png`, alt: `Item ${i + 1}` })) as GalleryItem[],
+    items: Array.from({ length: 6 }).map((_, i) => ({ src: sitePath(`/assets/gallery/placeholder-${i + 1}.png`), alt: `Item ${i + 1}` })) as GalleryItem[],
   },
   faq: {
     heading: 'Preguntas frecuentes',
     items: [
-      { q: '¿Dónde es el evento?', a: 'Añade dirección/ciudad/venue del Figma.' },
-      { q: '¿Cuál es el horario?', a: 'Incluye agenda detallada.' },
+      { q: '¿Qué servicios ofrece el centro médico?', a: 'Ofrecemos atención integral en cirugía cardiovascular, torácica y vascular periférica, con un equipo médico especializado.' },
+      { q: '¿Cómo puedo solicitar una consulta?', a: 'Puedes contactarnos mediante el formulario de contacto para coordinar una consulta y recibir orientación sobre tu caso.' },
+      { q: '¿Qué debo llevar a mi primera consulta?', a: 'Te recomendamos llevar tus estudios médicos recientes, informes previos y una lista de los medicamentos que utilizas actualmente.' },
+      { q: '¿Atienden urgencias?', a: 'Para una urgencia médica debes acudir al servicio de emergencias más cercano o llamar al número local de emergencias.' },
     ] as FAQItem[],
   },
   contact: {
@@ -93,14 +117,14 @@ export const site = {
     heading: 'Reserva tu lugar',
     subheading: 'Llamado a la acción según Figma.',
     primary: { label: 'Registrarme', href: '#' },
-    secondary: { label: 'Más info', href: '#faq' },
+    secondary: { label: 'Más info', href: '#upcoming-events' },
   },
   footer: {
     copyright: `© ${new Date().getFullYear()} Brand`,
     links: [
       { label: 'Términos', href: '#' },
       { label: 'Privacidad', href: '#' },
-      { label: 'Contacto', href: '#contact' },
+      { label: 'Contacto', href: sitePath('/contactanos') },
     ],
   },
 }
