@@ -5,6 +5,7 @@ import Resources from '../../components/Resources'
 import Speakers from '../../components/Speakers'
 import groupPhoto from '../../assets/fotogrupal.svg'
 import thoracicSurgeryImage from '../../assets/operacionwaos.svg'
+import { sitePath } from '../../utils/sitePath'
 
 const disciplines = [
   'Cardiología clínica e intervencionista',
@@ -68,7 +69,7 @@ export default function MedicalTeam() {
               Formación y docencia
             </h2>
             <a
-              href="/ecmo"
+              href={sitePath('/ecmo')}
               className="mt-6 inline-flex min-h-9 items-center rounded-md bg-[#233b77] px-3 text-xs font-medium text-white transition-colors hover:bg-[#192f66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77] focus-visible:ring-offset-2"
             >
               Saber más sobre nuestros programas
@@ -96,7 +97,7 @@ export default function MedicalTeam() {
               Con enfoque en cirugía torácica, cardíaca y vascular periférica, nuestro equipo aborda una amplia variedad de patologías complejas con precisión, experiencia y compromiso. Nuestro objetivo es ofrecer soluciones seguras, integrales y personalizadas para cada paciente.
             </p>
             <a
-              href="/servicios"
+              href={sitePath('/servicios')}
               className="mt-7 inline-flex min-h-9 items-center rounded-md bg-[#233b77] px-3 text-xs font-medium text-white transition-colors hover:bg-[#192f66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77] focus-visible:ring-offset-2"
             >
               Ver Servicios

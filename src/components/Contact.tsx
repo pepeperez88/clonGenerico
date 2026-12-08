@@ -1,4 +1,5 @@
 import React, { useState, type FormEvent } from 'react'
+import { sitePath } from '../utils/sitePath'
 
 const contactDetails = [
   {
@@ -111,7 +112,7 @@ export default function Contact() {
 
           <div className="order-2 overflow-hidden rounded-[6px] md:order-2">
             <img
-              src="/assets/svg/cmdlt.svg"
+              src={sitePath('/assets/svg/cmdlt.svg')}
               alt="Fachada de arquitectura moderna"
               className="aspect-[616/679] w-full object-cover"
             />

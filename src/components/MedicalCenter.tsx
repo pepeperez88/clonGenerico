@@ -10,7 +10,7 @@ export default function MedicalCenter() {
           className="block h-auto w-full"
         />
         <a
-          href="/contactanos"
+          href={sitePath('/contactanos')}
           aria-label="Saber más sobre el Centro de Tratamiento de Enfermedades Valvulares"
           className="absolute left-[4.88%] top-[72.68%] h-[11.71%] w-[8.08%] rounded-md"
         />
@@ -18,3 +18,4 @@ export default function MedicalCenter() {
     </section>
   )
 }
+import { sitePath } from '../utils/sitePath'

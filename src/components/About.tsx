@@ -1,5 +1,12 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { site } from '../content/site'
+import { sitePath } from '../utils/sitePath'
+import rootImage from '../assets/root.png'
+import heartImage from '../assets/corazao.png'
+import diamondShineImage from '../assets/diamond_shine.png'
+import trackpadInputImage from '../assets/trackpad_input.png'
+import cardiologyImage from '../assets/cardiology.png'
+import trophyImage from '../assets/trophy.png'
 
 export default function About() {
   const a = site.about
@@ -82,7 +89,7 @@ export default function About() {
         <div className="flex flex-col justify-between w-[255px] h-[470px] rounded-3xl bg-white shadow-xl overflow-hidden border border-gray-200">
           <div className="p-4 bg-gradient-to-b from-[#e5f0ff] to-white">
             <img
-              src="src/assets/root.png"
+              src={rootImage}
               alt="ROOT"
               className="h-6 mb-3 object-contain"
             />
@@ -102,7 +109,7 @@ export default function About() {
           </div>
           <div className="w-[255px] h-[205px] overflow-hidden mx-auto">
             <img
-              src="/assets/doctores_servicios.svg"
+              src={sitePath('/assets/doctores_servicios.svg')}
               alt="Insumos médicos"
               className="h-full w-full object-cover"
             />
@@ -139,7 +146,7 @@ export default function About() {
             </div>
             <div className="heartbeat">
               <img
-                src="src/assets/corazao.png"
+                src={heartImage}
                 alt="Corazón"
                 className="w-[230px] md:w-[270px] lg:w-[320px] object-contain"
                 style={{ transform: 'translateZ(35px)' }}
@@ -158,7 +165,7 @@ export default function About() {
           <div className="mt-12 grid w-full max-w-5xl gap-8 text-center md:grid-cols-4">
           <div>
             <div className="mx-auto mb-3 h-9 w-9 flex items-center justify-center">
-              <img src="src/assets/diamond_shine.png" alt="Especialistas líderes" className="h-5 w-5" />
+              <img src={diamondShineImage} alt="Especialistas líderes" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Especialistas líderes en cirugía cardiovascular mínimamente invasiva
@@ -166,7 +173,7 @@ export default function About() {
           </div>
           <div>
             <div className="mx-auto mb-3 h-9 w-9 flex items-center justify-center">
-              <img src="src/assets/trackpad_input.png" alt="Tecnología de vanguardia" className="h-5 w-5" />
+              <img src={trackpadInputImage} alt="Tecnología de vanguardia" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Tecnología de vanguardia y diagnóstico de precisión
@@ -174,7 +181,7 @@ export default function About() {
           </div>
           <div>
             <div className="mx-auto mb-3 h-9 w-9  flex items-center justify-center">
-              <img src="src/assets/cardiology.png" alt="Cuidado integral" className="h-5 w-5" />
+              <img src={cardiologyImage} alt="Cuidado integral" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Cuidado integral centrado en el paciente y su familia
@@ -182,7 +189,7 @@ export default function About() {
           </div>
           <div>
             <div className="mx-auto mb-3 h-9 w-9  flex items-center justify-center">
-              <img src="src/assets/trophy.png" alt="Resultados clínicos" className="h-5 w-5" />
+              <img src={trophyImage} alt="Resultados clínicos" className="h-5 w-5" />
             </div>
             <p className="text-xs md:text-sm text-slate-600">
               Reconocidos internacionalmente por nuestros resultados clínicos

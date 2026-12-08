@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { site } from '../content/site'
+import { sitePath } from '../utils/sitePath'
 
 export default function FAQ() {
   const faqSection = site.faq
@@ -52,7 +53,7 @@ export default function FAQ() {
               >
                 <span>{qa.q}</span>
                 <img
-                  src="/assets/icons/arrow_up.svg"
+                  src={sitePath('/assets/icons/arrow_up.svg')}
                   alt=""
                   aria-hidden="true"
                   className={`h-8 w-8 shrink-0 transition-transform ${isOpen ? '' : 'rotate-180'}`}
@@ -77,7 +78,7 @@ export default function FAQ() {
         </h3>
         <p className="mt-3 text-sm text-black md:mt-4">Estamos aquí para ayudarte.</p>
         <a
-          href="/contactanos"
+          href={sitePath('/contactanos')}
           className="mt-4 inline-flex min-h-10 items-center rounded-md bg-[#183a80] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#102e6d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#183a80] focus-visible:ring-offset-2 md:mt-5"
         >
           Contacto

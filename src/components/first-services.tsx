@@ -1,19 +1,21 @@
 import React from 'react'
 import SecondServices from './second-services'
 import Testimonials from './Testimonials'
+import { sitePath } from '../utils/sitePath'
 
 export default function FirstServices() {
   const services = [
-    { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios/cirugia-toracica' },
-    { title: 'Cirugía Vascular Periférica', icon: '/assets/icons/vascular-icon.svg' },
-    { title: 'Cirugía Cardíaca', icon: '/assets/icons/corazon-icon.svg' },
-    { title: 'Otros Servicios Especializados', icon: '/assets/icons/escudo-icon.svg' },
+    { title: 'Cirugía Torácica', icon: sitePath('/assets/icons/torax-icon.svg'), href: sitePath('/servicios/cirugia-toracica') },
+    { title: 'Cirugía Vascular Periférica', icon: sitePath('/assets/icons/vascular-icon.svg') },
+    { title: 'Cirugía Cardíaca', icon: sitePath('/assets/icons/corazon-icon.svg') },
+    { title: 'Otros Servicios Especializados', icon: sitePath('/assets/icons/escudo-icon.svg') },
   ]
 
   return (
     <section id="services-hero" style={{ background: 'linear-gradient(180deg, #F9F8F6 0%, #F8F8FA 100%)' }}>
       <div
-        className="hidden aspect-[1440/483] w-full bg-[url('/assets/doctores_servicios.svg')] bg-cover bg-center bg-no-repeat lg:block"
+        className="hidden aspect-[1440/483] w-full bg-cover bg-center bg-no-repeat lg:block"
+        style={{ backgroundImage: `url('${sitePath('/assets/doctores_servicios.svg')}')` }}
       >
         <h1 className="sr-only">
           Atención quirúrgica especializada en cirugía torácica, cardíaca y vascular periférica
@@ -50,7 +52,7 @@ export default function FirstServices() {
                 className="h-12 w-full rounded-full border border-[#233B77] bg-transparent py-2 pl-11 pr-3 text-base leading-[150%] text-[#0F172B] outline-none placeholder:text-[#0000004D] focus-visible:ring-2 focus-visible:ring-[#3159af] focus-visible:ring-offset-2"
               />
               <img
-                src="/assets/icons/search.svg"
+                src={sitePath('/assets/icons/search.svg')}
                 alt=""
                 aria-hidden="true"
                 className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2"
@@ -78,7 +80,7 @@ export default function FirstServices() {
                     className="inline-flex items-center text-xs text-[#233B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3159af] sm:text-base"
                   >
                     <span>Saber más</span>
-                    <img src="/assets/icons/chevron-right.svg" alt="" aria-hidden="true" className="ml-2 h-4 w-4" />
+                    <img src={sitePath('/assets/icons/chevron-right.svg')} alt="" aria-hidden="true" className="ml-2 h-4 w-4" />
                   </a>
                 </div>
               </div>

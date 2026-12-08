@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { sitePath } from '../../utils/sitePath'
 
 const events = [
   {
     title: 'Jornada de actualización cardiovascular',
     description: 'Un encuentro para compartir avances y experiencias en cirugía cardiovascular.',
     category: 'Jornadas',
-    image: '/assets/svg/blood_testing.svg',
+    image: sitePath('/assets/svg/blood_testing.svg'),
     month: 'Junio',
     year: '2025',
     modality: 'Online',
@@ -14,7 +15,7 @@ const events = [
     title: 'Taller de evaluación cardíaca',
     description: 'Un espacio práctico para profundizar en el análisis y cuidado del corazón.',
     category: 'Cursos',
-    image: '/assets/svg/heart_model_hands.svg',
+    image: sitePath('/assets/svg/heart_model_hands.svg'),
     month: 'Junio',
     year: '2025',
     modality: 'Presencial',
@@ -23,7 +24,7 @@ const events = [
     title: 'Simposio de innovación médica',
     description: 'Conversaciones sobre nuevas perspectivas en diagnóstico y atención médica.',
     category: 'Simposios',
-    image: '/assets/svg/analyzing_heart.svg',
+    image: sitePath('/assets/svg/analyzing_heart.svg'),
     month: 'Julio',
     year: '2025',
     modality: 'Online',
@@ -32,7 +33,7 @@ const events = [
     title: 'Congreso de cirugía cardiovascular',
     description: 'Especialistas comparten conocimientos y experiencias de la práctica clínica.',
     category: 'Jornadas',
-    image: '/assets/svg/blood_testing.svg',
+    image: sitePath('/assets/svg/blood_testing.svg'),
     month: 'Junio',
     year: '2025',
     modality: 'Online',
@@ -41,7 +42,7 @@ const events = [
     title: 'Curso de fundamentos cardiovasculares',
     description: 'Una jornada de formación para revisar conceptos clave de salud cardiovascular.',
     category: 'Cursos',
-    image: '/assets/svg/heart_model_hands.svg',
+    image: sitePath('/assets/svg/heart_model_hands.svg'),
     month: 'Julio',
     year: '2025',
     modality: 'Presencial',
@@ -50,7 +51,7 @@ const events = [
     title: 'Encuentro de diagnóstico cardíaco',
     description: 'Un espacio de intercambio sobre evaluación y diagnóstico del corazón.',
     category: 'Simposios',
-    image: '/assets/svg/analyzing_heart.svg',
+    image: sitePath('/assets/svg/analyzing_heart.svg'),
     month: 'Junio',
     year: '2025',
     modality: 'Online',
@@ -61,12 +62,12 @@ const pastEvents = [
   {
     title: 'Encuentro de formación cardiovascular',
     description: 'Una jornada de aprendizaje e intercambio para profesionales de la salud.',
-    image: '/assets/svg/heart_model_hands.svg',
+    image: sitePath('/assets/svg/heart_model_hands.svg'),
   },
   {
     title: 'Conversatorio sobre salud del corazón',
     description: 'Un espacio para conversar sobre avances y atención cardiovascular.',
-    image: '/assets/svg/analyzing_heart.svg',
+    image: sitePath('/assets/svg/analyzing_heart.svg'),
   },
 ]
 
@@ -179,7 +180,7 @@ export default function Events() {
           <article className="overflow-hidden rounded-xl bg-white shadow-[0_6px_20px_rgba(15,23,43,0.08)] md:grid md:grid-cols-2">
             <div className="relative aspect-[656/370] overflow-hidden rounded-xl bg-[#eef3f8]">
               <img
-                src="/assets/svg/blood_testing.svg"
+                src={sitePath('/assets/svg/blood_testing.svg')}
                 alt="Equipo médico realizando una intervención"
                 className="absolute inset-0 h-full w-full object-cover"
               />
@@ -274,7 +275,7 @@ export default function Events() {
                   <h3 className="mt-4 text-lg font-semibold leading-snug text-[#17243b] sm:text-xl">{event.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-[#5b6575]">{event.description}</p>
                   <a
-                    href="/contactanos"
+                    href={sitePath('/contactanos')}
                     className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#253F7D] transition-colors hover:text-[#3C70B2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C70B2]"
                   >
                     Consultar información

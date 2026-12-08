@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
+import { sitePath } from '../utils/sitePath'
 
 const stories = [
   {
@@ -61,7 +62,7 @@ export default function PatientStoriesCarousel() {
               >
                 <div className="relative aspect-square overflow-hidden rounded-xl bg-[#d8dce2]">
                   <img
-                    src="/assets/img/review_person.png"
+                    src={sitePath('/assets/img/review_person.png')}
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover"
                     loading="lazy"

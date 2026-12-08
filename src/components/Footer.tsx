@@ -1,4 +1,5 @@
 import React from 'react'
+import { sitePath } from '../utils/sitePath'
 
 export default function Footer() {
   return (
@@ -61,7 +62,7 @@ function FooterColumn({ title, links, widthClass }: { title: string; links: stri
               : '#'
 
           return (
-            <a key={link} href={href} className="block min-[1360px]:whitespace-nowrap hover:underline">
+            <a key={link} href={href.startsWith('/') ? sitePath(href) : href} className="block min-[1360px]:whitespace-nowrap hover:underline">
               {link}
             </a>
           )

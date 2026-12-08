@@ -1,7 +1,8 @@
+import React from 'react'
 import Hero from '../../components/Hero'
 import About from '../../components/About'
 import Schedule from '../../components/Schedule'
-import Speakers from '../../components/Speakers'
+import FeaturedSurgeon from '../../components/FeaturedSurgeon'
 import Testimonials from '../../components/Testimonials'
 import FAQ from '../../components/FAQ'
 import MedicalCenter from '../../components/MedicalCenter'
@@ -15,7 +16,7 @@ export default function Home() {
       <Hero />
   <About />
   <Schedule />
-  <Speakers />
+  <FeaturedSurgeon />
   <Testimonials />
       <FAQ />
       <MedicalCenter />

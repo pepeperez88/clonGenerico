@@ -1,4 +1,5 @@
 import React from 'react'
+import { sitePath } from '../utils/sitePath'
 
 type SpecialtyColumn = {
   number: string
@@ -49,7 +50,7 @@ export default function SpecialtySection({
               className="inline-flex items-center text-xs text-[#233B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3159af] md:text-sm"
             >
               Solicita una consulta
-              <img src="/assets/icons/chevron-right.svg" alt="" aria-hidden="true" className="ml-2 h-4 w-4" />
+              <img src={sitePath('/assets/icons/chevron-right.svg')} alt="" aria-hidden="true" className="ml-2 h-4 w-4" />
             </a>
           </div>
         </div>
@@ -63,12 +64,12 @@ export default function SpecialtySection({
           <img
             src={
               isVascular
-                ? '/assets/svg/hematology.svg'
+                ? sitePath('/assets/svg/hematology.svg')
                 : isCardiac
-                  ? '/assets/svg/heart.svg'
+                  ? sitePath('/assets/svg/heart.svg')
                   : isSpecialized
-                    ? '/assets/svg/shield.svg'
-                    : '/assets/svg/rib_cage.svg'
+                    ? sitePath('/assets/svg/shield.svg')
+                    : sitePath('/assets/svg/rib_cage.svg')
             }
             alt={title}
             style={{

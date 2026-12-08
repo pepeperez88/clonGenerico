@@ -2,6 +2,7 @@ import { site } from '../content/site'
 import { useEffect, useState } from 'react'
 import { useTopBackground } from '../context/TopBackgroundContext'
 import heroBottomBanner from '../assets/7.png'
+import { sitePath } from '../utils/sitePath'
 
 export default function Hero() {
   const h = site.hero
@@ -59,7 +60,7 @@ export default function Hero() {
 
           <div className="mt-2 h-[120px] w-full overflow-hidden rounded-md bg-white/10">
             <img
-              src="/assets/doctores_servicios.svg"
+              src={sitePath('/assets/doctores_servicios.svg')}
               alt=""
               aria-hidden="true"
               className="h-full w-full object-cover"

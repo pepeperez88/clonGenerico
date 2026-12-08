@@ -2,6 +2,7 @@ import React from 'react'
 import orlandoPhoto from '../../assets/OM.png'
 import Resources from '../../components/Resources'
 import { site } from '../../content/site'
+import { sitePath } from '../../utils/sitePath'
 
 const audience = [
   'Perfusionistas',
@@ -23,32 +24,32 @@ const topics = [
 ]
 
 const mobileHighlights = [
-  { title: 'Preparación para tu cirugía', icon: '/assets/icons/diamond_shine.svg' },
-  { title: 'Cuidados después de la operación', icon: '/assets/icons/trackpad_input.svg' },
-  { title: 'Preguntas frecuentes', icon: '/assets/icons/cardiology.svg' },
-  { title: 'Seguros y costos', icon: '/assets/icons/trophy.svg' },
-  { title: 'Contacto directo con nuestro equipo', icon: '/assets/icons/cardiology.svg' },
+  { title: 'Preparación para tu cirugía', icon: sitePath('/assets/icons/diamond_shine.svg') },
+  { title: 'Cuidados después de la operación', icon: sitePath('/assets/icons/trackpad_input.svg') },
+  { title: 'Preguntas frecuentes', icon: sitePath('/assets/icons/cardiology.svg') },
+  { title: 'Seguros y costos', icon: sitePath('/assets/icons/trophy.svg') },
+  { title: 'Contacto directo con nuestro equipo', icon: sitePath('/assets/icons/cardiology.svg') },
 ]
 
 const mobileCarouselItems = [
   {
     title: 'Preparación para tu cirugía',
     description: 'Encuentra orientación para prepararte antes de tu procedimiento.',
-    image: '/assets/svg/heart_in_hands.svg',
+    image: sitePath('/assets/svg/heart_in_hands.svg'),
     alt: 'Manos sosteniendo un corazón',
     href: '#preparacion',
   },
   {
     title: '¿A quién va destinado?',
     description: 'Conoce qué profesionales pueden fortalecer sus conocimientos en ECMO.',
-    image: '/assets/svg/destined_ecmo.svg',
+    image: sitePath('/assets/svg/destined_ecmo.svg'),
     alt: 'Equipo médico junto a un paciente y un sistema ECMO',
     href: '#audiencia',
   },
   {
     title: 'Temario del curso',
     description: 'Explora los contenidos del programa de soporte vital avanzado ECMO.',
-    image: '/assets/svg/syllabus_ecmo.svg',
+    image: sitePath('/assets/svg/syllabus_ecmo.svg'),
     alt: 'Profesionales de salud durante una formación en ECMO',
     href: '#temario',
   },
@@ -60,7 +61,7 @@ export default function Ecmo() {
       <section className="px-4 pb-8 pt-4 md:px-8 md:pb-10">
         <div className="relative mx-auto min-h-[424px] max-w-[1312px] overflow-hidden rounded-[14px] bg-[#182538]">
           <img
-            src="/assets/img/header_EC.png"
+            src={sitePath('/assets/img/header_EC.png')}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover"
@@ -85,7 +86,7 @@ export default function Ecmo() {
                   Ver el curso gratuito
                 </a>
                 <a
-                  href="/contactanos"
+                  href={sitePath('/contactanos')}
                   className="inline-flex min-h-10 items-center justify-center rounded-md border border-white/60 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   Solicitar más información
@@ -99,7 +100,7 @@ export default function Ecmo() {
                   Descargar guía del paciente
                 </a>
                 <a
-                  href="/contactanos"
+                  href={sitePath('/contactanos')}
                   className="inline-flex min-h-10 items-center justify-center rounded-md border border-white/60 bg-white/10 px-4 text-xs font-medium text-white"
                 >
                   Agenda tu consulta
@@ -113,7 +114,7 @@ export default function Ecmo() {
       <section id="audiencia" className="px-5 py-10 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-[1100px] gap-8 md:grid-cols-2 md:items-center md:gap-12">
           <img
-            src="/assets/svg/destined_ecmo.svg"
+            src={sitePath('/assets/svg/destined_ecmo.svg')}
             alt="Equipo médico junto a un paciente y un sistema ECMO"
             className="aspect-[616/525] w-full rounded-[8px] object-cover"
             loading="lazy"
@@ -155,14 +156,14 @@ export default function Ecmo() {
               ))}
             </ul>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-6 inline-flex min-h-9 items-center rounded-md bg-[#233b77] px-4 text-xs font-medium text-white transition-colors hover:bg-[#192f66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77] focus-visible:ring-offset-2"
             >
               Más información
             </a>
           </div>
           <img
-            src="/assets/svg/syllabus_ecmo.svg"
+            src={sitePath('/assets/svg/syllabus_ecmo.svg')}
             alt="Profesionales de salud durante una formación en ECMO"
             className="aspect-[616/525] w-full rounded-[8px] object-cover"
             loading="lazy"
@@ -232,7 +233,7 @@ export default function Ecmo() {
             ))}
           </ul>
           <a
-            href="/contactanos"
+            href={sitePath('/contactanos')}
             className="mt-6 inline-flex min-h-9 items-center rounded-md border border-[#344054]/50 px-4 text-xs font-medium text-[#17243b] transition-colors hover:bg-[#f3f5f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77]"
           >
             Ver checklist preoperatorio
@@ -243,7 +244,7 @@ export default function Ecmo() {
       <section className="px-4 py-10 md:px-8 md:py-16">
         <div className="mx-auto max-w-[1312px] overflow-hidden rounded-[14px]">
           <img
-            src="/assets/svg/unimet_ecmo.svg"
+            src={sitePath('/assets/svg/unimet_ecmo.svg')}
             alt="Banner de ECMO en Venezuela con el Dr. Orlando Moreno"
             className="block h-auto w-full"
             loading="lazy"
@@ -312,7 +313,7 @@ export default function Ecmo() {
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
             </p>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-4 inline-flex min-h-9 items-center rounded-md bg-[#233b77] px-4 text-xs font-medium text-white transition-colors hover:bg-[#192f66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77] focus-visible:ring-offset-2"
             >
               Contacto
@@ -333,7 +334,7 @@ export default function Ecmo() {
             Revisa los seguros médicos aceptados y conoce el proceso de autorización y preaprobación. Si tienes dudas, puedes contactar a nuestro equipo de atención administrativa.
           </p>
           <a
-            href="/contactanos"
+            href={sitePath('/contactanos')}
             className="mt-6 inline-flex min-h-9 items-center rounded-md border border-white/60 px-3 text-xs font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Consultar seguros aceptados
@@ -351,7 +352,7 @@ export default function Ecmo() {
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
             </p>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-5 inline-flex min-h-9 items-center rounded-md bg-[#254582] px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#31569a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Contacto

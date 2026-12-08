@@ -1,6 +1,7 @@
 import cnPhoto from '../assets/CN.jpg'
 import omPhoto from '../assets/OM.png'
 import sbPhoto from '../assets/SB.jpg'
+import { sitePath } from '../utils/sitePath'
 
 export type NavItem = { label: string; href: string }
 export type CTA = { label: string; href: string }
@@ -41,7 +42,7 @@ export const site = {
     subtitle: 'Ofrecemos tratamientos quirúrgicos de alta complejidad con una mirada integral, orientada a resultados clínicos sostenibles y al bienestar a largo plazo.',
     primary: { label: 'Conoce nuestros servicios', href: '#features' },
     secondary: { label: 'Solicita una consulta', href: '#gallery' },
-    image: { src: '/assets/hero-placeholder.png', alt: 'Hero placeholder' },
+    image: { src: sitePath('/assets/hero-placeholder.png'), alt: 'Hero placeholder' },
   } as Hero,
   features: {
     heading: 'Secciones destacadas',
@@ -61,11 +62,11 @@ export const site = {
     heading: 'Soluciones Quirúrgicas',
     body: 'Brindamos soluciones quirúrgicas de alta precisión para una amplia gama de patologías\ncardiovasculares, enfocándonos en resultados óptimos y atención integral.',
     items: [
-      { title: 'Cirugía Torácica', icon: '/assets/icons/torax-icon.svg', href: '/servicios/cirugia-toracica' },
-      { title: 'Cirugía Vascular Periférica', icon: '/assets/icons/vascular-icon.svg', href: '/servicios' },
-      { title: 'Cirugía Cardíaca', icon: '/assets/icons/corazon-icon.svg', href: '/servicios' },
+      { title: 'Cirugía Torácica', icon: sitePath('/assets/icons/torax-icon.svg'), href: sitePath('/servicios/cirugia-toracica') },
+      { title: 'Cirugía Vascular Periférica', icon: sitePath('/assets/icons/vascular-icon.svg'), href: sitePath('/servicios') },
+      { title: 'Cirugía Cardíaca', icon: sitePath('/assets/icons/corazon-icon.svg'), href: sitePath('/servicios') },
     ] as ServiceCard[],
-    cta: { label: 'Ver Todos Los Servicios', href: '/servicios' },
+    cta: { label: 'Ver Todos Los Servicios', href: sitePath('/servicios') },
   } as ServicesSection,
   schedule: {
     heading: 'Agenda',
@@ -95,7 +96,7 @@ export const site = {
   gallery: {
     heading: 'Galería',
     subheading: 'Sustituye por imágenes exportadas del Figma.',
-    items: Array.from({ length: 6 }).map((_, i) => ({ src: `/assets/gallery/placeholder-${i + 1}.png`, alt: `Item ${i + 1}` })) as GalleryItem[],
+    items: Array.from({ length: 6 }).map((_, i) => ({ src: sitePath(`/assets/gallery/placeholder-${i + 1}.png`), alt: `Item ${i + 1}` })) as GalleryItem[],
   },
   faq: {
     heading: 'Preguntas frecuentes',
@@ -123,7 +124,7 @@ export const site = {
     links: [
       { label: 'Términos', href: '#' },
       { label: 'Privacidad', href: '#' },
-      { label: 'Contacto', href: '/contactanos' },
+      { label: 'Contacto', href: sitePath('/contactanos') },
     ],
   },
 }

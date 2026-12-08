@@ -1,4 +1,5 @@
 import { site } from '../content/site'
+import { sitePath } from '../utils/sitePath'
 
 export default function Schedule() {
   const s = site.services
@@ -44,7 +45,7 @@ export default function Schedule() {
               >
                 <span>Saber más</span>
                 <img
-                  src="/assets/icons/chevron-right.svg"
+                  src={sitePath('/assets/icons/chevron-right.svg')}
                   alt=""
                   className="ml-2 h-4 w-4"
                 />

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import './imc.css'
+import { sitePath } from '../../utils/sitePath'
 
 type Sex = 'male' | 'female'
 
@@ -257,7 +258,7 @@ function SexIcon({ sex }: { sex: Sex }) {
 
   return (
     <AssetIcon
-      src={`/assets/svg/${isMale ? 'masculine' : 'feminine'}.svg`}
+      src={sitePath(`/assets/svg/${isMale ? 'masculine' : 'feminine'}.svg`)}
       className="h-10 w-10"
       fallback={isMale ? (
         <svg aria-hidden="true" viewBox="0 0 32 32" className="h-10 w-10">
@@ -284,10 +285,10 @@ function NumberControl({ label, unit, value, min, max, onChange }: { label: stri
         </div>
         <div className="flex justify-center gap-4">
           <button type="button" aria-label={`Disminuir ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-transparent transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233b77] disabled:cursor-not-allowed disabled:opacity-40">
-            <img src="/assets/svg/-.svg" alt="" aria-hidden="true" className="h-10 w-10" />
+            <img src={sitePath('/assets/svg/-.svg')} alt="" aria-hidden="true" className="h-10 w-10" />
           </button>
           <button type="button" aria-label={`Aumentar ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-transparent transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233b77] disabled:cursor-not-allowed disabled:opacity-40">
-            <img src="/assets/svg/+.svg" alt="" aria-hidden="true" className="h-10 w-10" />
+            <img src={sitePath('/assets/svg/+.svg')} alt="" aria-hidden="true" className="h-10 w-10" />
           </button>
         </div>
       </div>
@@ -365,7 +366,7 @@ function TipIcon({ kind }: { kind: string }) {
 
   return (
     <AssetIcon
-      src={`/assets/svg/${sources[kind]}`}
+      src={sitePath(`/assets/svg/${sources[kind]}`)}
       className="h-12 w-12"
       fallback={(
         <svg aria-hidden="true" viewBox="0 0 32 32" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -392,7 +393,7 @@ function NextSteps() {
               'Usa este resultado como una referencia inicial dentro de una valoración más completa.',
             ].map((step) => (
               <li key={step} className="flex items-start gap-4 text-sm leading-6 text-white/90">
-                <img src="/assets/svg/check_circle.svg" alt="" aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
+                <img src={sitePath('/assets/svg/check_circle.svg')} alt="" aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
                 <span>{step}</span>
               </li>
             ))}
@@ -431,7 +432,7 @@ function BmiFaq({ openItem, onToggle }: { openItem: number; onToggle: (index: nu
               >
                 <span>{item.question}</span>
                 <img
-                  src="/assets/icons/arrow_up.svg"
+                  src={sitePath('/assets/icons/arrow_up.svg')}
                   alt=""
                   aria-hidden="true"
                   className={`h-8 w-8 shrink-0 transition-transform ${isOpen ? '' : 'rotate-180'}`}

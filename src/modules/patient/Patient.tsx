@@ -3,13 +3,14 @@ import orlandoPhoto from '../../assets/OM.png'
 import heartArticle from '../../assets/corazoa.jpg'
 import pancreasArticle from '../../assets/panascorazao.jpg'
 import middleHeartArticle from '../../assets/mediocorazao.jpg'
+import { sitePath } from '../../utils/sitePath'
 
 const highlights = [
-  { title: 'Preparación para tu cirugía', icon: '/assets/icons/diamond_shine.svg', href: '#preparacion' },
-  { title: 'Cuidados después de la operación', icon: '/assets/icons/trackpad_input.svg', href: '#instrucciones-postoperatorias' },
-  { title: 'Preguntas frecuentes', icon: '/assets/icons/cardiology.svg', href: '#preguntas-frecuentes' },
-  { title: 'Seguros y costos', icon: '/assets/icons/trophy.svg', href: '#seguros' },
-  { title: 'Contacto directo con nuestro equipo', icon: '/assets/icons/cardiology.svg', href: '/contactanos' },
+  { title: 'Preparación para tu cirugía', icon: sitePath('/assets/icons/diamond_shine.svg'), href: '#preparacion' },
+  { title: 'Cuidados después de la operación', icon: sitePath('/assets/icons/trackpad_input.svg'), href: '#instrucciones-postoperatorias' },
+  { title: 'Preguntas frecuentes', icon: sitePath('/assets/icons/cardiology.svg'), href: '#preguntas-frecuentes' },
+  { title: 'Seguros y costos', icon: sitePath('/assets/icons/trophy.svg'), href: '#seguros' },
+  { title: 'Contacto directo con nuestro equipo', icon: sitePath('/assets/icons/cardiology.svg'), href: sitePath('/contactanos') },
 ]
 
 const preparationCards = [
@@ -80,7 +81,7 @@ export default function Patient() {
     <>
       <section className="relative isolate min-h-[420px] overflow-hidden bg-[#707070] text-white md:min-h-[470px] md:bg-[#17243b]">
         <img
-          src="/assets/img/for_the_patient_header.jpg"
+          src={sitePath('/assets/img/for_the_patient_header.jpg')}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 z-0 hidden h-full w-full object-cover object-center md:block"
@@ -96,14 +97,14 @@ export default function Patient() {
             </p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row">
               <a
-                href="/assets/svg/patient-instructions.svg"
+                href={sitePath('/assets/svg/patient-instructions.svg')}
                 download
                 className="inline-flex min-h-10 items-center justify-center rounded-md bg-[#233b77] px-4 text-xs font-medium text-white transition-colors hover:bg-[#192f66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Descargar guía del paciente
               </a>
               <a
-                href="/contactanos"
+                href={sitePath('/contactanos')}
                 className="inline-flex min-h-10 items-center justify-center rounded-md border border-white/70 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Agenda tu consulta
@@ -168,7 +169,7 @@ export default function Patient() {
               ))}
             </ul>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-6 inline-flex min-h-9 items-center rounded-md border border-[#344054]/50 px-4 text-xs font-medium text-[#17243b] transition-colors hover:bg-[#f3f5f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77]"
             >
               Ver checklist preoperatorio
@@ -195,7 +196,7 @@ export default function Patient() {
               ))}
             </ul>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-6 inline-flex min-h-9 items-center rounded-md border border-[#344054]/50 px-4 text-xs font-medium text-[#17243b] transition-colors hover:bg-[#f3f5f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77]"
             >
               Ver checklist postoperatorio
@@ -203,7 +204,7 @@ export default function Patient() {
           </div>
           <div className="order-1 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[12px] bg-[#dedede] md:order-2 md:aspect-[616/525] md:rounded-none md:bg-transparent">
             <img
-              src="/assets/svg/patient-instructions.svg"
+              src={sitePath('/assets/svg/patient-instructions.svg')}
               alt="Recomendaciones e instrucciones para después de la cirugía"
               className="hidden h-full w-full object-cover md:block"
               loading="lazy"
@@ -234,7 +235,7 @@ export default function Patient() {
                   </div>
                   <h3 className="mt-3 text-sm font-semibold text-[#17243b]">{resource.title}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#344054]">{resource.description}</p>
-                  <a href="/contactanos" className="mt-4 inline-flex items-center text-xs font-medium text-[#17243b]">
+                  <a href={sitePath('/contactanos')} className="mt-4 inline-flex items-center text-xs font-medium text-[#17243b]">
                     Descargar artículo <span className="ml-3 text-lg leading-none" aria-hidden="true">›</span>
                   </a>
                 </div>
@@ -276,7 +277,7 @@ export default function Patient() {
               Nuestro equipo puede orientarte y ayudarte a resolver tus dudas.
             </p>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-4 inline-flex min-h-9 items-center rounded-md bg-[#233b77] px-4 text-xs font-medium text-white transition-colors hover:bg-[#192f66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233b77] focus-visible:ring-offset-2"
             >
               Contacto
@@ -298,7 +299,7 @@ export default function Patient() {
               Revisa los seguros médicos aceptados y conoce el proceso de autorización y preaprobación. Si tienes dudas, puedes contactar a nuestro equipo de atención administrativa.
             </p>
             <a
-              href="/contactanos"
+              href={sitePath('/contactanos')}
               className="mt-6 inline-flex min-h-9 items-center rounded-md border border-white/60 px-3 text-xs font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Consultar seguros aceptados
@@ -319,7 +320,7 @@ export default function Patient() {
             <p className="mt-3 text-xs leading-relaxed text-white/90">
               Si necesitas más información, puedes comunicarte con nuestro equipo a través de Contacto.
             </p>
-            <a href="/contactanos" className="mt-5 inline-flex min-h-9 items-center rounded-md bg-[#254582] px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#31569a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <a href={sitePath('/contactanos')} className="mt-5 inline-flex min-h-9 items-center rounded-md bg-[#254582] px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#31569a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
               Contacto
             </a>
           </div>

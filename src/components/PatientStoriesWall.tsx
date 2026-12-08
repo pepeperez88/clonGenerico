@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { sitePath } from '../utils/sitePath'
 
 type Story =
   | { id: number; type: 'quote'; quote: string }
@@ -40,7 +41,7 @@ export default function PatientStoriesWall() {
               {story.type === 'video' ? (
                 <div className="relative aspect-[0.78] overflow-hidden bg-[#d8dce2]">
                   <img
-                    src="/assets/img/review_person.png"
+                    src={sitePath('/assets/img/review_person.png')}
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
                     loading="lazy"
@@ -58,7 +59,7 @@ export default function PatientStoriesWall() {
                 <div className="p-3.5">
                   <div className="flex items-center gap-2">
                     <img
-                      src="/assets/img/review_person.png"
+                      src={sitePath('/assets/img/review_person.png')}
                       alt=""
                       className="h-7 w-7 rounded-full object-cover object-[center_30%]"
                       loading="lazy"

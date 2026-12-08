@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { site } from '../content/site'
 import { useTopBackground } from '../context/TopBackgroundContext'
+import { sitePath } from '../utils/sitePath'
 
 type DropdownItem = {
   label: string
@@ -89,7 +90,7 @@ export default function Navbar() {
     }}>
       <div className="mx-auto grid w-full grid-cols-[auto_1fr_auto] items-center px-5 py-3 md:px-8 lg:px-12">
         <NavLink to="/" className="font-semibold text-lg justify-self-start">
-          <img src={show ? '/assets/svg/header_logo_white.svg' : '/assets/svg/heade_logo.svg'} alt={site.brand} className="h-9 md:h-10" />
+          <img src={show ? sitePath('/assets/svg/header_logo_white.svg') : sitePath('/assets/svg/heade_logo.svg')} alt={site.brand} className="h-9 md:h-10" />
         </NavLink>
 
         <nav className="hidden items-stretch justify-self-center gap-5 text-[13px] md:flex lg:gap-7 lg:text-sm" aria-label="Navegación principal">
@@ -151,7 +152,7 @@ export default function Navbar() {
                           return (
                             <a
                               key={child.label}
-                              href={child.href.startsWith('#') ? `/${child.href}` : child.href}
+                              href={sitePath(child.href.startsWith('#') ? `/${child.href}` : child.href)}
                               role="menuitem"
                               tabIndex={isOpen ? 0 : -1}
                               onClick={() => setOpenMenu(null)}
@@ -175,14 +176,14 @@ export default function Navbar() {
         </nav>
 
         <a
-          href="/contactanos"
+          href={sitePath('/contactanos')}
           className={`hidden items-center gap-2 justify-self-end rounded-full border px-4 py-2 text-xs transition-all duration-200 hover:-translate-y-0.5 md:inline-flex lg:px-5 lg:text-sm ${show ? 'border-white/30 bg-white/10 text-white hover:bg-white/20' : 'border-[#233B77]/20 bg-[#233B77] text-white hover:bg-[#162b60]'}`}
         >
           Contacto
         </a>
 
         <div className="flex items-center justify-self-end gap-2 md:hidden">
-          <a href="/contactanos" className="inline-flex h-10 items-center rounded-md bg-[#173b74] px-4 text-sm font-medium text-white">
+          <a href={sitePath('/contactanos')} className="inline-flex h-10 items-center rounded-md bg-[#173b74] px-4 text-sm font-medium text-white">
             Contacto
           </a>
           <button
@@ -211,14 +212,14 @@ export default function Navbar() {
                   {children ? children.flatMap((group) => group.items).map((child) => (
                     <a
                       key={`${item.label}-${child.label}`}
-                      href={child.href.startsWith('#') ? `/${child.href}` : child.href}
+                      href={sitePath(child.href.startsWith('#') ? `/${child.href}` : child.href)}
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-sm text-[#42526d]"
                     >
                       {child.label}
                     </a>
                   )) : (
-                    <a href={item.href} onClick={() => setMobileMenuOpen(false)} className="text-sm text-[#42526d]">{item.label}</a>
+                    <a href={item.href.startsWith('#') ? item.href : sitePath(item.href)} onClick={() => setMobileMenuOpen(false)} className="text-sm text-[#42526d]">{item.label}</a>
                   )}
                 </div>
               </div>

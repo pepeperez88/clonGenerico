@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react'
+import { sitePath } from '../utils/sitePath'
 
 type ContextType = {
   setShowTopBackground: (v: boolean) => void
@@ -16,7 +17,7 @@ export function TopBackgroundProvider({ children }: { children: ReactNode }) {
         <div
           className="absolute inset-x-0 top-0 z-0 bg-cover bg-center bg-no-repeat"
           // include navbar extra top bar (40px) in the calc height
-          style={{ height: 'calc(625px + 3rem + 40px)', backgroundImage: `url('/assets/5.svg')` }}
+          style={{ height: 'calc(625px + 3rem + 40px)', backgroundImage: `url('${sitePath('/assets/5.svg')}')` }}
         />
       )}
 

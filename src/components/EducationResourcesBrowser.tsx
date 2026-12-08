@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { resources } from './Resources'
 import cardiologyImage from '../assets/cardiology.png'
 import heartIllustration from '../assets/corazao.png'
+import { sitePath } from '../utils/sitePath'
 
 const categories = [
   { id: 'courses', label: 'Cursos' },
@@ -21,21 +22,21 @@ type ResourceCard = {
 
 const courses: ResourceCard[] = [
   {
-    image: '/assets/svg/syllabus_ecmo.svg',
+    image: sitePath('/assets/svg/syllabus_ecmo.svg'),
     title: 'Programa de Soporte Vital Avanzado ECMO',
     description: 'Fortalece tus conocimientos en el manejo del soporte ECMO para la atención de pacientes críticos.',
     label: 'Curso especializado',
-    href: '/ecmo',
+    href: sitePath('/ecmo'),
   },
 ]
 
 const symposia: ResourceCard[] = [
   {
-    image: '/assets/svg/analyzing_heart.svg',
+    image: sitePath('/assets/svg/analyzing_heart.svg'),
     title: 'Simposio de innovación médica',
     description: 'Conoce espacios de intercambio académico y actualización en atención cardiovascular.',
     label: 'Simposio',
-    href: '/eventos',
+    href: sitePath('/eventos'),
   },
 ]
 
@@ -43,42 +44,42 @@ const articles: ResourceCard[] = [
   ...resources.map((resource) => ({
     ...resource,
     label: 'Artículo',
-    href: '/contactanos',
+    href: sitePath('/contactanos'),
   })),
   {
     image: cardiologyImage,
     title: 'Enfermedad coronaria: diagnóstico y tratamiento',
     description: 'Una guía para conocer los factores de riesgo, las opciones de diagnóstico y los tratamientos disponibles.',
     label: 'Artículo',
-    href: '/contactanos',
+    href: sitePath('/contactanos'),
   },
   {
     image: heartIllustration,
     title: 'Presión arterial y salud cardiovascular',
     description: 'Aprende cómo controlar la presión arterial y reducir el riesgo de complicaciones cardiovasculares.',
     label: 'Artículo',
-    href: '/contactanos',
+    href: sitePath('/contactanos'),
   },
   {
     image: heartIllustration,
     title: 'Preparación para una cirugía cardíaca',
     description: 'Recomendaciones para pacientes y familias antes de un procedimiento de cirugía cardiovascular.',
     label: 'Artículo',
-    href: '/contactanos',
+    href: sitePath('/contactanos'),
   },
   {
     image: cardiologyImage,
     title: 'Cuidados después de una cirugía cardiovascular',
     description: 'Pautas generales para acompañar la recuperación y reconocer cuándo consultar al equipo médico.',
     label: 'Artículo',
-    href: '/contactanos',
+    href: sitePath('/contactanos'),
   },
   {
     image: heartIllustration,
     title: 'Rehabilitación cardíaca: volver a las actividades',
     description: 'Conoce el papel de la actividad física supervisada y los hábitos saludables durante la recuperación.',
     label: 'Artículo',
-    href: '/contactanos',
+    href: sitePath('/contactanos'),
   },
 ]
 

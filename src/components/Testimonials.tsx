@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
+import { sitePath } from '../utils/sitePath'
 
 interface Testimonial {
   stars: number
@@ -17,7 +18,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: 'Name Surname',
     position: 'Position, Company name',
     initial: 'N',
-    imageSrc: '/assets/img/review_person.png',
+    imageSrc: sitePath('/assets/img/review_person.png'),
   },
   {
     stars: 4,
@@ -25,7 +26,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: 'Jane Doe',
     position: 'Directora, Clínica Salud',
     initial: 'J',
-    imageSrc: '/assets/img/review_person.png',
+    imageSrc: sitePath('/assets/img/review_person.png'),
   },
   {
     stars: 5,
@@ -33,7 +34,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: 'Carlos López',
     position: 'Paciente',
     initial: 'C',
-    imageSrc: '/assets/img/review_person.png',
+    imageSrc: sitePath('/assets/img/review_person.png'),
   },
 ]
 
@@ -154,10 +155,10 @@ export default function Testimonials() {
 
           <div className="mt-6 flex gap-4 self-start md:mt-7">
             <button type="button" aria-label="Testimonio anterior" onClick={scrollPrev} className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 md:h-12 md:w-12">
-              <img src="/assets/icons/left_arrow.svg" alt="" className="h-10 w-10 md:h-12 md:w-12" />
+              <img src={sitePath('/assets/icons/left_arrow.svg')} alt="" className="h-10 w-10 md:h-12 md:w-12" />
             </button>
             <button type="button" aria-label="Siguiente testimonio" onClick={scrollNext} className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 md:h-12 md:w-12">
-              <img src="/assets/icons/right_arrow.svg" alt="" className="h-10 w-10 md:h-12 md:w-12" />
+              <img src={sitePath('/assets/icons/right_arrow.svg')} alt="" className="h-10 w-10 md:h-12 md:w-12" />
             </button>
           </div>
         </div>
